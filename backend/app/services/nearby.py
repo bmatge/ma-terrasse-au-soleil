@@ -13,7 +13,7 @@ from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.repositories.terrasse import find_nearby as repo_find_nearby
-from app.services.meteo import get_hourly_weather, weather_status
+from app.services.meteo import STRONG_SUN_RADIATION, get_hourly_weather, weather_status
 from app.services.shadow import is_sunny
 from app.services.sun import get_sun_position
 
@@ -92,6 +92,8 @@ async def find_nearby_terrasses(
     hour_key = f"{dt.hour:02d}:00"
     hour_weather = weather.get(hour_key, {})
     cloud_cover = hour_weather.get("cloud_cover", 50)
+    direct_radiation = hour_weather.get("direct_radiation", 0.0)
+    strong_sun = direct_radiation >= STRONG_SUN_RADIATION
 
     # Query terrasses (already grouped by SIRET in repository)
     rows = await repo_find_nearby(session, lat, lon, radius_m)
@@ -113,11 +115,14 @@ async def find_nearby_terrasses(
         else:
             urban_sunny = _is_any_sunny(profiles_coords, sun_alt, sun_azi)
 
-        # Determine combined status
+        # Determine combined status. A strong direct beam means the sun really
+        # hits, even when cloud_cover (which counts thin high cloud) reads high.
         if sun_alt <= 0:
             status = "nuit"
         elif not urban_sunny:
             status = "ombre"
+        elif strong_sun:
+            status = "soleil"
         elif cloud_cover > 80:
             status = "couvert"
         elif cloud_cover > 50:
@@ -156,7 +161,7 @@ async def find_nearby_terrasses(
     return {
         "meteo": {
             "cloud_cover": cloud_cover,
-            "status": weather_status(cloud_cover),
+            "status": weather_status(cloud_cover, direct_radiation),
             "precipitation_probability": hour_weather.get("precipitation_probability", 0),
             "uv_index": round(uv_index, 1),
         },
