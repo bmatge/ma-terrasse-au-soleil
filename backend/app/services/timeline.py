@@ -11,7 +11,12 @@ from zoneinfo import ZoneInfo
 
 from redis.asyncio import Redis
 
-from app.services.meteo import get_hourly_weather, weather_status, weather_summary
+from app.services.meteo import (
+    STRONG_SUN_RADIATION,
+    get_hourly_weather,
+    weather_status,
+    weather_summary,
+)
 from app.services.shadow import is_sunny
 from app.services.sun import get_sun_position, get_sunrise_sunset
 
@@ -23,12 +28,17 @@ def _combined_status(
     sun_altitude: float,
     urban_sunny: bool,
     cloud_cover: int,
+    direct_radiation: float | None = None,
 ) -> str:
     """Determine the combined sun/weather status for a time slot."""
     if sun_altitude <= 0:
         return "nuit"
     if not urban_sunny:
         return "ombre_batiment"
+    # A strong direct beam means the sun really hits, even if cloud_cover
+    # (which counts thin high cloud) reads high — see meteo.STRONG_SUN_RADIATION.
+    if direct_radiation is not None and direct_radiation >= STRONG_SUN_RADIATION:
+        return "soleil"
     if cloud_cover > 80:
         return "couvert"
     if cloud_cover > 50:
@@ -153,9 +163,10 @@ async def build_timeline(
         hour_key = f"{current.hour:02d}:00"
         hour_weather = weather.get(hour_key, {})
         cloud_cover = hour_weather.get("cloud_cover", 0)
+        direct_radiation = hour_weather.get("direct_radiation", 0.0)
         uv_index = hour_weather.get("uv_index", 0.0)
 
-        status = _combined_status(sun_alt, urban_sunny, cloud_cover)
+        status = _combined_status(sun_alt, urban_sunny, cloud_cover, direct_radiation)
 
         slots.append({
             "time": current.strftime("%H:%M"),
