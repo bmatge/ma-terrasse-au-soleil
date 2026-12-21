@@ -48,6 +48,13 @@ Les données sont celles de la prod pour le 31 décembre 2026 à 13 h, seul jour
 moment des captures (`DEMO_NOW`). Les favoris affichés sont fictifs et ne sont pas enregistrés. À refaire
 aux beaux jours : les captures seront plus parlantes avec une frise horaire d'été.
 
+## Bannières
+
+`header/make_header.py` (Pillow) dessine les bannières dans `header/<langue>/` : en-tête de page produit
+(5244 × 2950 et 3840 × 1646) et visuel des résultats de recherche (3840 × 2560 et 1920 × 1280). Seul le
+sous-titre change d'une langue à l'autre ; il est lu dans `metadata/<langue>/subtitle.txt`. Ces visuels ne
+sont pas envoyés par l'API : ils servent aux demandes de mise en avant et aux pages promotionnelles.
+
 ## Informations sur l'app
 
 | Rubrique | Valeur enregistrée |
