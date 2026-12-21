@@ -6,6 +6,8 @@ class MeteoInfo(BaseModel):
     status: str
     precipitation_probability: int
     uv_index: float
+    # False au-delà des prévisions météo : statuts estimés sans nuages.
+    forecast_available: bool = True
 
 
 class NearbyTerrasse(BaseModel):

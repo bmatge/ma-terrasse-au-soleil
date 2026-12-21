@@ -215,6 +215,7 @@
 "uv.veryHigh" = "Muy alto";
 "weather.clearSky" = "Cielo despejado";
 "weather.clouds" = "nubes";
+"weather.noForecast" = "Pronóstico no disponible — soleamiento estimado sin nubes";
 "weather.noTerraces" = "No se encontraron terrazas en este perímetro";
 "weather.overcast" = "Cielo cubierto";
 "weather.partlyCloudy" = "Parcialmente nublado";

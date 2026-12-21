@@ -75,3 +75,41 @@ class TestEstimateSunUntil:
 
         # 4 sunny × 15min = 1h, loses sun at check 5 = 15:30 + 5×15min = 16:45
         assert result == "16:45"
+
+
+class TestNearbyWithoutForecast:
+    """Au-delà des prévisions météo, /nearby répond quand même et le signale."""
+
+    async def _run(self, weather):
+        from unittest.mock import AsyncMock
+
+        from app.services.nearby import find_nearby_terrasses
+
+        row = type("Row", (), {
+            "id": 1, "nom": "A", "nom_commercial": None, "adresse": None, "lat": PARIS_LAT, "lon": PARIS_LON,
+            "distance_m": 10, "profile": None, "terrasse_count": 1, "all_profiles": None, "all_lats": None,
+            "all_lons": None, "price_level": None, "place_type": None, "rating": None,
+            "user_rating_count": None, "surface_m2": None,
+        })()
+        with (
+            patch("app.services.nearby.get_hourly_weather", new=weather),
+            patch("app.services.nearby.repo_find_nearby", new=AsyncMock(return_value=[row])),
+            patch("app.services.nearby.get_sun_position", return_value=(40.0, 180.0)),
+        ):
+            return await find_nearby_terrasses(None, PARIS_LAT, PARIS_LON, datetime(2027, 6, 21, 13, 0, tzinfo=PARIS_TZ))
+
+    async def test_weather_service_error_is_not_fatal(self):
+        from unittest.mock import AsyncMock
+
+        result = await self._run(AsyncMock(side_effect=RuntimeError("400 Bad Request")))
+        assert result["meteo"]["forecast_available"] is False
+        assert result["meteo"]["cloud_cover"] == 0
+        assert result["terrasses"][0]["status"] == "soleil"
+
+    async def test_forecast_present(self):
+        from unittest.mock import AsyncMock
+
+        weather = {"13:00": {"cloud_cover": 90, "precipitation_probability": 10, "uv_index": 2.0}}
+        result = await self._run(AsyncMock(return_value=weather))
+        assert result["meteo"]["forecast_available"] is True
+        assert result["terrasses"][0]["status"] == "couvert"

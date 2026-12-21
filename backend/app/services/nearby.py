@@ -88,10 +88,16 @@ async def find_nearby_terrasses(
     sun_alt, sun_azi = get_sun_position(lat, lon, dt)
 
     # Get weather
-    weather = await get_hourly_weather(lat, lon, dt.date(), redis=redis)
+    # Au-delà des prévisions (ou service météo en panne), on ne dépend pas de la météo :
+    # l'ensoleillement est estimé sans nuages et la réponse le signale (forecast_available).
+    try:
+        weather = await get_hourly_weather(lat, lon, dt.date(), redis=redis)
+    except Exception:
+        weather = {}
     hour_key = f"{dt.hour:02d}:00"
-    hour_weather = weather.get(hour_key, {})
-    cloud_cover = hour_weather.get("cloud_cover", 50)
+    hour_weather = weather.get(hour_key) or {}
+    forecast_available = hour_weather.get("cloud_cover") is not None
+    cloud_cover = hour_weather.get("cloud_cover") or 0
 
     # Query terrasses (already grouped by SIRET in repository)
     rows = await repo_find_nearby(session, lat, lon, radius_m)
@@ -151,14 +157,15 @@ async def find_nearby_terrasses(
             "terrasse_count": row.terrasse_count,
         })
 
-    uv_index = hour_weather.get("uv_index", 0.0)
+    uv_index = hour_weather.get("uv_index") or 0.0
 
     return {
         "meteo": {
             "cloud_cover": cloud_cover,
             "status": weather_status(cloud_cover),
-            "precipitation_probability": hour_weather.get("precipitation_probability", 0),
+            "precipitation_probability": hour_weather.get("precipitation_probability") or 0,
             "uv_index": round(uv_index, 1),
+            "forecast_available": forecast_available,
         },
         "terrasses": terrasses,
     }

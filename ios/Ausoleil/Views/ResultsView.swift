@@ -137,6 +137,10 @@ struct MeteoLine: View {
   @Environment(AppModel.self) private var model
 
   var body: some View {
+    if !meteo.forecast_available {
+      Label(t("weather.noForecast"), systemImage: "calendar.badge.exclamationmark")
+        .font(.footnote).foregroundStyle(model.theme.textSoft)
+    } else {
     HStack(spacing: 10) {
       Label(t(meteo.status == "couvert" ? "weather.overcast" : meteo.status == "mitige" ? "weather.partlyCloudy" : "weather.clearSky"),
             systemImage: meteo.status == "couvert" ? "cloud.fill" : meteo.status == "mitige" ? "cloud.sun.fill" : "sun.max.fill")
@@ -147,6 +151,7 @@ struct MeteoLine: View {
     }
     .font(.footnote)
     .foregroundStyle(model.theme.textSoft)
+    }
   }
 }
 

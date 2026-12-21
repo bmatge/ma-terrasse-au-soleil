@@ -78,6 +78,18 @@ public struct MeteoInfo: Codable, Hashable, Sendable {
   public let status: String
   public let precipitation_probability: Int
   public let uv_index: Double
+  /// Faux au-delà des prévisions météo : les statuts sont alors estimés sans nuages.
+  public let forecast_available: Bool
+
+  public init(from decoder: Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    cloud_cover = try container.decode(Int.self, forKey: .cloud_cover)
+    status = try container.decode(String.self, forKey: .status)
+    precipitation_probability = try container.decode(Int.self, forKey: .precipitation_probability)
+    uv_index = try container.decode(Double.self, forKey: .uv_index)
+    // Absent des réponses d'un serveur plus ancien : les prévisions sont alors réputées disponibles.
+    forecast_available = try container.decodeIfPresent(Bool.self, forKey: .forecast_available) ?? true
+  }
 }
 
 public struct NearbyTerrasse: Codable, Identifiable, Hashable, Sendable {

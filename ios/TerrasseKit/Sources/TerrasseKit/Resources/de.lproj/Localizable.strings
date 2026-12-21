@@ -215,6 +215,7 @@
 "uv.veryHigh" = "Sehr hoch";
 "weather.clearSky" = "Klarer Himmel";
 "weather.clouds" = "Wolken";
+"weather.noForecast" = "Wettervorhersage nicht verfügbar — Sonnenschein ohne Wolken geschätzt";
 "weather.noTerraces" = "Keine Terrassen in diesem Bereich gefunden";
 "weather.overcast" = "Bedeckt";
 "weather.partlyCloudy" = "Teilweise bewölkt";

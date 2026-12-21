@@ -163,7 +163,8 @@
     "partlyCloudy": "晴れ時々曇り",
     "overcast": "曇り",
     "clouds": "雲",
-    "noTerraces": "このエリアにテラスが見つかりませんでした"
+    "noTerraces": "このエリアにテラスが見つかりませんでした",
+    "noForecast": "天気予報なし — 雲なしで日照を推定"
   },
   "uv": {
     "low": "弱い",

@@ -163,7 +163,8 @@
     "partlyCloudy": "Parcialmente nublado",
     "overcast": "Cielo cubierto",
     "clouds": "nubes",
-    "noTerraces": "No se encontraron terrazas en este perímetro"
+    "noTerraces": "No se encontraron terrazas en este perímetro",
+    "noForecast": "Pronóstico no disponible — soleamiento estimado sin nubes"
   },
   "uv": {
     "low": "Bajo",

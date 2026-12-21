@@ -128,6 +128,11 @@ export default function ResultsPage() {
             →
           </button>
         </div>
+        {nearbyData && nearbyData.meteo.forecast_available === false && (
+          <div style={{ fontFamily: F, fontSize: 12, color: th.textMuted, textAlign: "center", marginBottom: 10 }}>
+            {t("weather.noForecast")}
+          </div>
+        )}
 
         {/* Hour + Radius filters */}
         <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 14 }}>

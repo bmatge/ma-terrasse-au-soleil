@@ -215,6 +215,7 @@
 "uv.veryHigh" = "非常に強い";
 "weather.clearSky" = "快晴";
 "weather.clouds" = "雲";
+"weather.noForecast" = "天気予報なし — 雲なしで日照を推定";
 "weather.noTerraces" = "このエリアにテラスが見つかりませんでした";
 "weather.overcast" = "曇り";
 "weather.partlyCloudy" = "晴れ時々曇り";

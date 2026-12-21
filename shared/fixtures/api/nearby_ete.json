@@ -3,7 +3,8 @@
     "cloud_cover": 20,
     "status": "degage",
     "precipitation_probability": 0,
-    "uv_index": 6.3
+    "uv_index": 6.3,
+    "forecast_available": true
   },
   "terrasses": [
     {

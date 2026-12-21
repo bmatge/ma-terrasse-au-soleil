@@ -215,6 +215,7 @@
 "uv.veryHigh" = "Very high";
 "weather.clearSky" = "Clear sky";
 "weather.clouds" = "clouds";
+"weather.noForecast" = "Weather forecast unavailable — sunshine estimated without clouds";
 "weather.noTerraces" = "No terraces found in this area";
 "weather.overcast" = "Overcast";
 "weather.partlyCloudy" = "Partly cloudy";

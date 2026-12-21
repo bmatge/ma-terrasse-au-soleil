@@ -215,6 +215,7 @@
 "uv.veryHigh" = "很高";
 "weather.clearSky" = "晴空";
 "weather.clouds" = "云";
+"weather.noForecast" = "天气预报不可用 — 按无云估算日照";
 "weather.noTerraces" = "该区域未找到露台";
 "weather.overcast" = "阴天";
 "weather.partlyCloudy" = "多云转晴";

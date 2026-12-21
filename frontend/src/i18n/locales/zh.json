@@ -163,7 +163,8 @@
     "partlyCloudy": "多云转晴",
     "overcast": "阴天",
     "clouds": "云",
-    "noTerraces": "该区域未找到露台"
+    "noTerraces": "该区域未找到露台",
+    "noForecast": "天气预报不可用 — 按无云估算日照"
   },
   "uv": {
     "low": "低",

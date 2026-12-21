@@ -62,6 +62,14 @@ final class SharedFixturesTests: XCTestCase {
     XCTAssertEqual(terrasse.terrasse_count, 1)
   }
 
+  func testMeteoForecastFlag() throws {
+    // Absent : serveur plus ancien, prévisions réputées disponibles. Faux : date au-delà des prévisions.
+    let old = #"{"cloud_cover":20,"status":"degage","precipitation_probability":0,"uv_index":1.2}"#
+    XCTAssertTrue(try JSONDecoder().decode(MeteoInfo.self, from: Data(old.utf8)).forecast_available)
+    let beyond = #"{"cloud_cover":0,"status":"degage","precipitation_probability":0,"uv_index":0,"forecast_available":false}"#
+    XCTAssertFalse(try JSONDecoder().decode(MeteoInfo.self, from: Data(beyond.utf8)).forecast_available)
+  }
+
   func testUnknownStatusFallsBackToShade() throws {
     let status = try JSONDecoder().decode([SunStatus].self, from: Data(#"["brume"]"#.utf8))
     XCTAssertEqual(status, [.ombre])

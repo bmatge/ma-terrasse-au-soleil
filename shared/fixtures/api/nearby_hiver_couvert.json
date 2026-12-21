@@ -3,7 +3,8 @@
     "cloud_cover": 100,
     "status": "couvert",
     "precipitation_probability": 0,
-    "uv_index": 1.1
+    "uv_index": 1.1,
+    "forecast_available": true
   },
   "terrasses": [
     {

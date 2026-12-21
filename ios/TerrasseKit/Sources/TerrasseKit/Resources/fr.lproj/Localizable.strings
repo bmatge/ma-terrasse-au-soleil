@@ -215,6 +215,7 @@
 "uv.veryHigh" = "Très fort";
 "weather.clearSky" = "Ciel dégagé";
 "weather.clouds" = "nuages";
+"weather.noForecast" = "Prévisions météo indisponibles — ensoleillement estimé sans nuages";
 "weather.noTerraces" = "Aucune terrasse trouvée dans ce périmètre";
 "weather.overcast" = "Ciel couvert";
 "weather.partlyCloudy" = "Éclaircies";
