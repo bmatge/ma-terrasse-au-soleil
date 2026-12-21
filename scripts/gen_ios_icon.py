@@ -7,7 +7,7 @@ Outil ponctuel, hors CI : demande Pillow (`pip install pillow`).
 import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 OUT = Path(__file__).resolve().parent.parent / "ios/Ausoleil/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
 SIZE, K = 1024, 4  # dessin à 4096 px puis réduction : bords nets
@@ -36,6 +36,30 @@ def stroke(draw, a, b, width, fill):
         draw.ellipse([x - r, y - r, x + r, y + r], fill=fill)
 
 
+def edge_shading(full):
+    """Assombrit les teintes vers le bord, en suivant l'arrondi d'iOS, et un peu vers le bas.
+
+    Le reflet de verre qu'iOS pose sur le pourtour ressort moins sur un bord soutenu que sur un aplat clair.
+    Dégradé large et sans contour : il ne dépend pas de la forme exacte du masque.
+    """
+    n, half, radius, soft, depth = 256, 512.0, 229.0, 190.0, 0.26
+    pixels = []
+    for j in range(n):
+        y = (j + 0.5) / n * SIZE
+        for i in range(n):
+            x = (i + 0.5) / n * SIZE
+            qx, qy = abs(x - half) - (half - radius), abs(y - half) - (half - radius)
+            inside = radius - math.hypot(max(qx, 0), max(qy, 0)) - min(max(qx, qy), 0)  # distance au bord
+            t = min(max(inside / soft, 0), 1)
+            t = t * t * (3 - 2 * t)
+            factor = (1 - depth * (1 - t)) * (1.0 - 0.07 * y / SIZE)
+            pixels.append(round(255 * factor))
+    shade = Image.new("L", (n, n))
+    shade.putdata(pixels)
+    shade = shade.resize((full, full), Image.BICUBIC)
+    return Image.merge("RGB", (shade, shade, shade))
+
+
 def main():
     full = SIZE * K
     img = Image.new("RGB", (full, full), SUN)
@@ -56,6 +80,7 @@ def main():
     dark = Image.new("RGB", (full, full), SUN_DARK)
     ImageDraw.Draw(dark).rectangle([full // 2, 0, full, full], fill=SHADE_DARK)
     img.paste(dark, (0, 0), mask)
+    img = ImageChops.multiply(img, edge_shading(full))
     draw = ImageDraw.Draw(img)
 
     stroke(draw, (SIZE / 2, POLE_INSET), (SIZE / 2, SIZE - POLE_INSET), POLE[1] - POLE[0], WHITE)
