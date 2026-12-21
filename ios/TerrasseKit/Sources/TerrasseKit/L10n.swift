@@ -23,6 +23,11 @@ public enum L10n {
   /// Bundle d'une langue précise (tests, aperçus).
   public static func bundle(for language: String) -> Bundle? {
     let lproj = language == "zh" ? "zh-Hans" : language
-    return Bundle.module.path(forResource: lproj, ofType: "lproj").flatMap(Bundle.init(path:))
+    if let path = Bundle.module.path(forResource: lproj, ofType: "lproj") { return Bundle(path: path) }
+    // Selon sa version, SwiftPM écrit le dossier en minuscules (`zh-hans.lproj`) : on le cherche sans tenir compte de la casse.
+    let folders = (try? FileManager.default.contentsOfDirectory(at: Bundle.module.resourceURL ?? Bundle.module.bundleURL,
+                                                                 includingPropertiesForKeys: nil)) ?? []
+    return folders.first { $0.pathExtension == "lproj" && $0.deletingPathExtension().lastPathComponent.lowercased() == lproj.lowercased() }
+      .flatMap { Bundle(url: $0) }
   }
 }
