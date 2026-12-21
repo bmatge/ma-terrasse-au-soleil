@@ -1,0 +1,60 @@
+{
+  "sunnyStatuses": [
+    "soleil",
+    "mitige"
+  ],
+  "fallbackStatus": "ombre",
+  "hours": [
+    "09:00",
+    "10:00",
+    "11:00",
+    "12:00",
+    "13:00",
+    "14:00",
+    "15:00",
+    "16:00",
+    "17:00",
+    "18:00",
+    "19:00"
+  ],
+  "defaultRadiusM": 200,
+  "placeTypes": {
+    "map": {
+      "restaurant": "restaurant",
+      "meal_takeaway": "restaurant",
+      "cafe": "cafe",
+      "bar": "cafe",
+      "bakery": "autre",
+      "night_club": "autre",
+      "ice_cream_shop": "autre"
+    },
+    "fallback": "autre",
+    "labelKeys": {
+      "restaurant": "placeType.restaurant",
+      "cafe": "placeType.cafe",
+      "autre": "placeType.autre"
+    }
+  },
+  "uvLevels": [
+    {
+      "max": 2,
+      "level": "low",
+      "labelKey": "uv.uvLow"
+    },
+    {
+      "max": 5,
+      "level": "moderate",
+      "labelKey": "uv.uvModerate"
+    },
+    {
+      "max": 7,
+      "level": "high",
+      "labelKey": "uv.uvHigh"
+    },
+    {
+      "max": null,
+      "level": "veryHigh",
+      "labelKey": "uv.uvVeryHigh"
+    }
+  ]
+}

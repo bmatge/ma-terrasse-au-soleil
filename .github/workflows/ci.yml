@@ -55,6 +55,13 @@ jobs:
       - name: Run tests
         run: python -m pytest tests/ -v --tb=short
 
+  shared-generated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check generated files are up to date with shared/
+        run: python3 scripts/gen_shared.py --check
+
   frontend-build:
     runs-on: ubuntu-latest
     defaults:

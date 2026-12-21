@@ -1,0 +1,641 @@
+{
+  "terrasse": {
+    "id": 583,
+    "nom": "CAFE LE BASTILLE",
+    "nom_commercial": "Le Bastille",
+    "adresse": "8 PLACE DE LA BASTILLE",
+    "arrondissement": "75011",
+    "lat": 48.85367934876759,
+    "lon": 2.37057886741768,
+    "price_level": 3,
+    "place_type": "restaurant",
+    "rating": 2.9,
+    "user_rating_count": 2855,
+    "phone": "01 43 07 79 95",
+    "website": null,
+    "google_maps_uri": "https://maps.google.com/?cid=9518757732734755639&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+    "surface_m2": 67.0,
+    "terrasse_count": 3
+  },
+  "date": "2026-06-21",
+  "slots": [
+    {
+      "time": "06:00",
+      "sun_altitude": 1.3,
+      "sun_azimuth": 54.1,
+      "urban_sunny": false,
+      "cloud_cover": 20,
+      "uv_index": 0.0,
+      "status": "ombre_batiment"
+    },
+    {
+      "time": "06:15",
+      "sun_altitude": 3.2,
+      "sun_azimuth": 56.8,
+      "urban_sunny": false,
+      "cloud_cover": 20,
+      "uv_index": 0.0,
+      "status": "ombre_batiment"
+    },
+    {
+      "time": "06:30",
+      "sun_altitude": 5.2,
+      "sun_azimuth": 59.6,
+      "urban_sunny": false,
+      "cloud_cover": 20,
+      "uv_index": 0.0,
+      "status": "ombre_batiment"
+    },
+    {
+      "time": "06:45",
+      "sun_altitude": 7.3,
+      "sun_azimuth": 62.3,
+      "urban_sunny": false,
+      "cloud_cover": 20,
+      "uv_index": 0.0,
+      "status": "ombre_batiment"
+    },
+    {
+      "time": "07:00",
+      "sun_altitude": 9.5,
+      "sun_azimuth": 64.9,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 0.0,
+      "status": "soleil"
+    },
+    {
+      "time": "07:15",
+      "sun_altitude": 11.7,
+      "sun_azimuth": 67.6,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 0.0,
+      "status": "soleil"
+    },
+    {
+      "time": "07:30",
+      "sun_altitude": 14.0,
+      "sun_azimuth": 70.2,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 0.0,
+      "status": "soleil"
+    },
+    {
+      "time": "07:45",
+      "sun_altitude": 16.3,
+      "sun_azimuth": 72.8,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 0.0,
+      "status": "soleil"
+    },
+    {
+      "time": "08:00",
+      "sun_altitude": 18.7,
+      "sun_azimuth": 75.4,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 0.3,
+      "status": "soleil"
+    },
+    {
+      "time": "08:15",
+      "sun_altitude": 21.1,
+      "sun_azimuth": 78.0,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 0.3,
+      "status": "soleil"
+    },
+    {
+      "time": "08:30",
+      "sun_altitude": 23.5,
+      "sun_azimuth": 80.7,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 0.3,
+      "status": "soleil"
+    },
+    {
+      "time": "08:45",
+      "sun_altitude": 26.0,
+      "sun_azimuth": 83.4,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 0.3,
+      "status": "soleil"
+    },
+    {
+      "time": "09:00",
+      "sun_altitude": 28.4,
+      "sun_azimuth": 86.1,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 1.5,
+      "status": "soleil"
+    },
+    {
+      "time": "09:15",
+      "sun_altitude": 30.9,
+      "sun_azimuth": 88.8,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 1.5,
+      "status": "soleil"
+    },
+    {
+      "time": "09:30",
+      "sun_altitude": 33.3,
+      "sun_azimuth": 91.6,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 1.5,
+      "status": "soleil"
+    },
+    {
+      "time": "09:45",
+      "sun_altitude": 35.8,
+      "sun_azimuth": 94.6,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 1.5,
+      "status": "soleil"
+    },
+    {
+      "time": "10:00",
+      "sun_altitude": 38.2,
+      "sun_azimuth": 97.6,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 2.7,
+      "status": "soleil"
+    },
+    {
+      "time": "10:15",
+      "sun_altitude": 40.7,
+      "sun_azimuth": 100.7,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 2.7,
+      "status": "soleil"
+    },
+    {
+      "time": "10:30",
+      "sun_altitude": 43.1,
+      "sun_azimuth": 104.0,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 2.7,
+      "status": "soleil"
+    },
+    {
+      "time": "10:45",
+      "sun_altitude": 45.5,
+      "sun_azimuth": 107.5,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 2.7,
+      "status": "soleil"
+    },
+    {
+      "time": "11:00",
+      "sun_altitude": 47.8,
+      "sun_azimuth": 111.2,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 3.9,
+      "status": "soleil"
+    },
+    {
+      "time": "11:15",
+      "sun_altitude": 50.1,
+      "sun_azimuth": 115.1,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 3.9,
+      "status": "soleil"
+    },
+    {
+      "time": "11:30",
+      "sun_altitude": 52.2,
+      "sun_azimuth": 119.4,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 3.9,
+      "status": "soleil"
+    },
+    {
+      "time": "11:45",
+      "sun_altitude": 54.4,
+      "sun_azimuth": 123.9,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 3.9,
+      "status": "soleil"
+    },
+    {
+      "time": "12:00",
+      "sun_altitude": 56.3,
+      "sun_azimuth": 128.9,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 5.1,
+      "status": "soleil"
+    },
+    {
+      "time": "12:15",
+      "sun_altitude": 58.2,
+      "sun_azimuth": 134.2,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 5.1,
+      "status": "soleil"
+    },
+    {
+      "time": "12:30",
+      "sun_altitude": 59.9,
+      "sun_azimuth": 140.1,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 5.1,
+      "status": "soleil"
+    },
+    {
+      "time": "12:45",
+      "sun_altitude": 61.3,
+      "sun_azimuth": 146.4,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 5.1,
+      "status": "soleil"
+    },
+    {
+      "time": "13:00",
+      "sun_altitude": 62.6,
+      "sun_azimuth": 153.2,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 6.3,
+      "status": "soleil"
+    },
+    {
+      "time": "13:15",
+      "sun_altitude": 63.6,
+      "sun_azimuth": 160.5,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 6.3,
+      "status": "soleil"
+    },
+    {
+      "time": "13:30",
+      "sun_altitude": 64.2,
+      "sun_azimuth": 168.2,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 6.3,
+      "status": "soleil"
+    },
+    {
+      "time": "13:45",
+      "sun_altitude": 64.6,
+      "sun_azimuth": 176.1,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 6.3,
+      "status": "soleil"
+    },
+    {
+      "time": "14:00",
+      "sun_altitude": 64.6,
+      "sun_azimuth": 184.1,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 7.5,
+      "status": "soleil"
+    },
+    {
+      "time": "14:15",
+      "sun_altitude": 64.2,
+      "sun_azimuth": 192.0,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 7.5,
+      "status": "soleil"
+    },
+    {
+      "time": "14:30",
+      "sun_altitude": 63.5,
+      "sun_azimuth": 199.7,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 7.5,
+      "status": "soleil"
+    },
+    {
+      "time": "14:45",
+      "sun_altitude": 62.6,
+      "sun_azimuth": 207.0,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 7.5,
+      "status": "soleil"
+    },
+    {
+      "time": "15:00",
+      "sun_altitude": 61.3,
+      "sun_azimuth": 213.8,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 6.3,
+      "status": "soleil"
+    },
+    {
+      "time": "15:15",
+      "sun_altitude": 59.8,
+      "sun_azimuth": 220.1,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 6.3,
+      "status": "soleil"
+    },
+    {
+      "time": "15:30",
+      "sun_altitude": 58.1,
+      "sun_azimuth": 225.9,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 6.3,
+      "status": "soleil"
+    },
+    {
+      "time": "15:45",
+      "sun_altitude": 56.3,
+      "sun_azimuth": 231.3,
+      "urban_sunny": true,
+      "cloud_cover": 20,
+      "uv_index": 6.3,
+      "status": "soleil"
+    },
+    {
+      "time": "16:00",
+      "sun_altitude": 54.3,
+      "sun_azimuth": 236.2,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 5.1,
+      "status": "mitige"
+    },
+    {
+      "time": "16:15",
+      "sun_altitude": 52.2,
+      "sun_azimuth": 240.8,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 5.1,
+      "status": "mitige"
+    },
+    {
+      "time": "16:30",
+      "sun_altitude": 50.0,
+      "sun_azimuth": 245.0,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 5.1,
+      "status": "mitige"
+    },
+    {
+      "time": "16:45",
+      "sun_altitude": 47.7,
+      "sun_azimuth": 248.9,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 5.1,
+      "status": "mitige"
+    },
+    {
+      "time": "17:00",
+      "sun_altitude": 45.4,
+      "sun_azimuth": 252.6,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 3.9,
+      "status": "mitige"
+    },
+    {
+      "time": "17:15",
+      "sun_altitude": 43.0,
+      "sun_azimuth": 256.0,
+      "urban_sunny": false,
+      "cloud_cover": 65,
+      "uv_index": 3.9,
+      "status": "ombre_batiment"
+    },
+    {
+      "time": "17:30",
+      "sun_altitude": 40.6,
+      "sun_azimuth": 259.4,
+      "urban_sunny": false,
+      "cloud_cover": 65,
+      "uv_index": 3.9,
+      "status": "ombre_batiment"
+    },
+    {
+      "time": "17:45",
+      "sun_altitude": 38.2,
+      "sun_azimuth": 262.5,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 3.9,
+      "status": "mitige"
+    },
+    {
+      "time": "18:00",
+      "sun_altitude": 35.7,
+      "sun_azimuth": 265.5,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 2.7,
+      "status": "mitige"
+    },
+    {
+      "time": "18:15",
+      "sun_altitude": 33.3,
+      "sun_azimuth": 268.4,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 2.7,
+      "status": "mitige"
+    },
+    {
+      "time": "18:30",
+      "sun_altitude": 30.8,
+      "sun_azimuth": 271.2,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 2.7,
+      "status": "mitige"
+    },
+    {
+      "time": "18:45",
+      "sun_altitude": 28.4,
+      "sun_azimuth": 274.0,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 2.7,
+      "status": "mitige"
+    },
+    {
+      "time": "19:00",
+      "sun_altitude": 25.9,
+      "sun_azimuth": 276.7,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 1.5,
+      "status": "mitige"
+    },
+    {
+      "time": "19:15",
+      "sun_altitude": 23.5,
+      "sun_azimuth": 279.4,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 1.5,
+      "status": "mitige"
+    },
+    {
+      "time": "19:30",
+      "sun_altitude": 21.0,
+      "sun_azimuth": 282.0,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 1.5,
+      "status": "mitige"
+    },
+    {
+      "time": "19:45",
+      "sun_altitude": 18.6,
+      "sun_azimuth": 284.6,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 1.5,
+      "status": "mitige"
+    },
+    {
+      "time": "20:00",
+      "sun_altitude": 16.3,
+      "sun_azimuth": 287.2,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 0.3,
+      "status": "mitige"
+    },
+    {
+      "time": "20:15",
+      "sun_altitude": 14.0,
+      "sun_azimuth": 289.9,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 0.3,
+      "status": "mitige"
+    },
+    {
+      "time": "20:30",
+      "sun_altitude": 11.7,
+      "sun_azimuth": 292.5,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 0.3,
+      "status": "mitige"
+    },
+    {
+      "time": "20:45",
+      "sun_altitude": 9.4,
+      "sun_azimuth": 295.1,
+      "urban_sunny": true,
+      "cloud_cover": 65,
+      "uv_index": 0.3,
+      "status": "mitige"
+    },
+    {
+      "time": "21:00",
+      "sun_altitude": 7.2,
+      "sun_azimuth": 297.8,
+      "urban_sunny": false,
+      "cloud_cover": 65,
+      "uv_index": 0.0,
+      "status": "ombre_batiment"
+    },
+    {
+      "time": "21:15",
+      "sun_altitude": 5.1,
+      "sun_azimuth": 300.5,
+      "urban_sunny": false,
+      "cloud_cover": 65,
+      "uv_index": 0.0,
+      "status": "ombre_batiment"
+    },
+    {
+      "time": "21:30",
+      "sun_altitude": 3.1,
+      "sun_azimuth": 303.2,
+      "urban_sunny": false,
+      "cloud_cover": 65,
+      "uv_index": 0.0,
+      "status": "ombre_batiment"
+    },
+    {
+      "time": "21:45",
+      "sun_altitude": 1.2,
+      "sun_azimuth": 306.0,
+      "urban_sunny": false,
+      "cloud_cover": 65,
+      "uv_index": 0.0,
+      "status": "ombre_batiment"
+    },
+    {
+      "time": "22:00",
+      "sun_altitude": -1.1,
+      "sun_azimuth": 308.8,
+      "urban_sunny": false,
+      "cloud_cover": 65,
+      "uv_index": 0.0,
+      "status": "nuit"
+    }
+  ],
+  "meilleur_creneau": {
+    "debut": "07:00",
+    "fin": "17:15",
+    "duree_minutes": 615
+  },
+  "meteo_resume": "Matin ensoleillé, éclaircies l'après-midi",
+  "siblings": [
+    {
+      "id": 583,
+      "adresse": "8 PLACE DE LA BASTILLE",
+      "typologie": "TERRASSE FERMÉE",
+      "surface_m2": 53.4,
+      "lat": 48.85367934876759,
+      "lon": 2.37057886741768
+    },
+    {
+      "id": 2928,
+      "adresse": "1 RUE DE LA ROQUETTE",
+      "typologie": "TERRASSE OUVERTE",
+      "surface_m2": 8.5,
+      "lat": 48.85372176771628,
+      "lon": 2.3706293284596742
+    },
+    {
+      "id": 26133,
+      "adresse": "8 PLACE DE LA BASTILLE",
+      "typologie": "TERRASSE OUVERTE",
+      "surface_m2": 5.1,
+      "lat": 48.85365914144651,
+      "lon": 2.3705363384098956
+    }
+  ],
+  "surface_totale_m2": 67.0
+}

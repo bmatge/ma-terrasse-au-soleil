@@ -1,3 +1,5 @@
+import { RULES } from "../generated/shared";
+
 export function currentHourKey(): string {
   const h = Math.max(9, Math.min(19, new Date().getHours()));
   return `${h.toString().padStart(2, "0")}:00`;
@@ -15,7 +17,7 @@ export function tomorrowISO(): string {
 }
 
 export function isSunnyStatus(status: string): boolean {
-  return status === "soleil" || status === "mitige";
+  return RULES.sunnyStatuses.includes(status);
 }
 
 export const normalize = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
