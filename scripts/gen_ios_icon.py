@@ -13,6 +13,8 @@ OUT = Path(__file__).resolve().parent.parent / "ios/Ausoleil/Assets.xcassets/App
 SIZE, K = 1024, 4  # dessin à 4096 px puis réduction : bords nets
 SUN, SUN_DARK = (240, 177, 59), (219, 158, 46)
 SHADE, SHADE_DARK = (194, 194, 194), (166, 166, 166)
+SUN_EDGE, SHADE_EDGE = (196, 136, 32), (140, 140, 140)
+BORDER, RADIUS = 30, 200  # cadre foncé qui suit l'arrondi appliqué par iOS (rayon ~229 px au bord)
 WHITE, SUN_DISC = (250, 250, 248), (255, 244, 179)
 MIRROR = lambda p: (SIZE - p[0], p[1])
 
@@ -67,6 +69,15 @@ def main():
         angle = i * math.pi / 4
         ray = lambda r: (cx + r * math.cos(angle), cy + r * math.sin(angle))
         stroke(draw, ray(70), ray(92), 14, SUN_DISC)
+
+    # Cadre : le dessin n'occupe que l'intérieur, le bord de l'icône est foncé partout.
+    framed = Image.new("RGB", (full, full), SUN_EDGE)
+    ImageDraw.Draw(framed).rectangle([full // 2, 0, full, full], fill=SHADE_EDGE)
+    inner = Image.new("L", (full, full), 0)
+    ImageDraw.Draw(inner).rounded_rectangle(
+        [BORDER * K, BORDER * K, full - BORDER * K, full - BORDER * K], radius=RADIUS * K, fill=255)
+    framed.paste(img, (0, 0), inner)
+    img = framed
 
     img.resize((SIZE, SIZE), Image.LANCZOS).save(OUT, optimize=True)
     print(f"écrit : {OUT}")
