@@ -18,6 +18,7 @@ class NearbyTerrasse(BaseModel):
     distance_m: int
     status: str
     soleil_jusqua: str | None
+    has_profile: bool = True
     price_level: int | None = None
     place_type: str | None = None
     rating: float | None = None
