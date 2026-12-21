@@ -8,9 +8,9 @@ struct FavoriteRow: View {
   @State private var day: SunDay?
 
   var body: some View {
-    let now = Date()
+    let now = AppClock.now
     let slot = day?.slot(at: now)
-    NavigationLink(value: Route.detail(id: favorite.id, date: ParisTime.isoDate(), hour: ParisTime.currentHourKey())) {
+    NavigationLink(value: Route.detail(id: favorite.id, date: AppClock.today, hour: AppClock.hourKey)) {
       Card(highlighted: slot.map { model.mode.matches($0.status) } ?? false) {
         HStack(spacing: 12) {
           StatusIcon(status: day == nil ? nil : slot?.status ?? .nuit)
@@ -29,7 +29,7 @@ struct FavoriteRow: View {
     }
     .buttonStyle(.plain)
     .task(id: favorite.id) {
-      guard let response = try? await model.api.timeline(terrasseID: favorite.id, date: ParisTime.isoDate()) else { return }
+      guard let response = try? await model.api.timeline(terrasseID: favorite.id, date: AppClock.today) else { return }
       withAnimation { day = SunDay(response) }
     }
   }

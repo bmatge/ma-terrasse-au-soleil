@@ -21,8 +21,8 @@ struct SearchView: View {
   @State private var searching = false
   @State private var selectedTerrasseID: Int?
   @State private var coordinates: (lat: Double, lon: Double)?
-  @State private var day = Date()
-  @State private var hour = ParisTime.currentHourKey()
+  @State private var day = AppClock.now
+  @State private var hour = AppClock.hourKey
   @State private var radius = SharedRules.defaultRadiusM
   @State private var locating = false
   @State private var geoError: String?
@@ -50,7 +50,7 @@ struct SearchView: View {
         if let geoError { ErrorBanner(message: geoError) }
         section(t("search.date")) {
           HStack(spacing: 8) {
-            Chip(label: t("search.today"), active: ParisTime.isoDate(day) == ParisTime.isoDate()) { day = Date() }
+            Chip(label: t("search.today"), active: ParisTime.isoDate(day) == AppClock.today) { day = AppClock.now }
             Chip(label: t("search.tomorrow"), active: ParisTime.isoDate(day) == ParisTime.isoDate(Date().nextDay)) { day = Date().nextDay }
             DatePicker("", selection: $day, in: Date()..., displayedComponents: .date).labelsHidden()
           }

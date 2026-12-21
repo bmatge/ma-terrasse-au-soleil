@@ -36,6 +36,16 @@ final class AppModel {
 
   init() {
     favorites = store.all()
+    #if DEBUG
+    // `-demoFavorites "583|Le Bastille|8 place de la Bastille;…"` : favoris fictifs, non enregistrés (captures d'écran).
+    if let demo = UserDefaults.standard.string(forKey: "demoFavorites") {
+      favorites = demo.split(separator: ";").compactMap { item in
+        let fields = item.split(separator: "|").map(String.init)
+        guard fields.count >= 2, let id = Int(fields[0]) else { return nil }
+        return Favorite(id: id, nom: fields[1], adresse: fields.count > 2 ? fields[2] : nil)
+      }
+    }
+    #endif
     applyInitialRoute()
   }
 
@@ -43,14 +53,17 @@ final class AppModel {
   /// `favorites`, `about`) : sert aux captures d'écran et aux vérifications sur simulateur.
   private func applyInitialRoute() {
     guard let route = UserDefaults.standard.string(forKey: "initialRoute") else { return }
-    let today = ParisTime.isoDate(), hour = UserDefaults.standard.string(forKey: "initialHour") ?? ParisTime.currentHourKey()
+    let today = AppClock.today, hour = UserDefaults.standard.string(forKey: "initialHour") ?? AppClock.hourKey
     if UserDefaults.standard.string(forKey: "initialMode") == "shade" { mode = .shade }
     switch route {
     case "search": tab = .search
     case "favorites": tab = .favorites
     case "about": tab = .about
     case "results":
-      homePath = [.results(ResultsQuery(title: "Bastille", lat: 48.8533, lon: 2.3692, date: today, hour: hour, radius: 200))]
+      // `-initialPlace "Odéon|48.8522|2.3387"` change le lieu ; Bastille par défaut.
+      let place = (UserDefaults.standard.string(forKey: "initialPlace") ?? "Bastille|48.8533|2.3692").split(separator: "|")
+      guard place.count == 3, let lat = Double(place[1]), let lon = Double(place[2]) else { return }
+      homePath = [.results(ResultsQuery(title: String(place[0]), lat: lat, lon: lon, date: today, hour: hour, radius: 200))]
     default:
       if route.hasPrefix("terrasse/"), let id = Int(route.dropFirst(9)) {
         homePath = [.detail(id: id, date: UserDefaults.standard.string(forKey: "initialDate") ?? today, hour: hour)]
@@ -76,6 +89,6 @@ final class AppModel {
   func open(_ url: URL) {
     guard url.host == "terrasse", let id = Int(url.lastPathComponent) else { return }
     tab = .home
-    homePath = [.detail(id: id, date: ParisTime.isoDate(), hour: ParisTime.currentHourKey())]
+    homePath = [.detail(id: id, date: AppClock.today, hour: AppClock.hourKey)]
   }
 }

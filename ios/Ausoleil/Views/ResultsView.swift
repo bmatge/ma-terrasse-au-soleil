@@ -7,7 +7,7 @@ struct ResultsView: View {
   @Environment(AppModel.self) private var model
   @State private var hour: String
   @State private var radius: Int
-  @State private var showMap = false
+  @State private var showMap = UserDefaults.standard.bool(forKey: "initialMap")   // `-initialMap YES` : captures d'écran
   @State private var category: PlaceCategory?
   @State private var response: NearbyResponse?
   @State private var loading = true

@@ -3,7 +3,9 @@ import TerrasseKit
 
 struct HomeView: View {
   @Environment(AppModel.self) private var model
-  @State private var stationIndex = Int.random(in: 0..<SharedPlaces.kpiStations.count)
+  /// `-demoStation Odéon` impose la station de départ (captures d'écran).
+  @State private var stationIndex = SharedPlaces.kpiStations.firstIndex { $0.name == UserDefaults.standard.string(forKey: "demoStation") }
+    ?? Int.random(in: 0..<SharedPlaces.kpiStations.count)
   @State private var counts: (sun: Int, shade: Int)?
   @State private var locating = false
   @State private var geoError: String?
@@ -56,7 +58,7 @@ struct HomeView: View {
         .contentTransition(.numericText())
       Text("\(t(count == 1 ? "home.terrasse_one" : "home.terrasse_other")) \(t(model.mode == .sun ? "home.terrasseSun" : "home.terrasseShade"))")
         .font(.headline)
-      Text("\(t("home.at")) \(ParisTime.currentHourKey()) · \(t("home.rightNow"))")
+      Text("\(t("home.at")) \(AppClock.hourKey) · \(t("home.rightNow"))")
         .font(.footnote).opacity(0.85)
     }
     .foregroundStyle(.white)
@@ -132,7 +134,7 @@ struct HomeView: View {
 
   private func loadCounts() async {
     let current = station
-    let datetime = ParisTime.datetime(date: ParisTime.isoDate(), hourKey: ParisTime.currentHourKey())
+    let datetime = ParisTime.datetime(date: AppClock.today, hourKey: AppClock.hourKey)
     guard let response = try? await model.api.nearby(lat: current.lat, lon: current.lon, datetime: datetime, radius: 500),
           current.name == station.name else { return }
     let sunny = response.terrasses.filter { $0.status.isSunny }.count
@@ -147,7 +149,7 @@ struct HomeView: View {
       let coordinate = try await model.location.current()
       model.homePath.append(.results(ResultsQuery(
         title: t("common.myPosition"), lat: coordinate.latitude, lon: coordinate.longitude,
-        date: ParisTime.isoDate(), hour: ParisTime.currentHourKey(), radius: SharedRules.defaultRadiusM)))
+        date: AppClock.today, hour: AppClock.hourKey, radius: SharedRules.defaultRadiusM)))
     } catch LocationError.denied {
       geoError = t("geo.denied")
     } catch {
