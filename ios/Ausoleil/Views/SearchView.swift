@@ -61,15 +61,14 @@ struct SearchView: View {
         }
         Button(action: submit) {
           Text(t(selectedTerrasseID != nil ? "search.viewTimeline" : model.mode == .sun ? "search.findSun" : "search.findShade"))
-            .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8)
         }
-        .buttonStyle(.borderedProminent)
+        .buttonStyle(PrimaryButtonStyle())
         .disabled(!canSearch)
       }
       .padding(20)
     }
     .scrollDismissesKeyboard(.interactively)
-    .background(model.theme.bg)
+    .screenBackground()
     .toolbar(.hidden, for: .navigationBar)
     .navigationDestination(item: $path) { route in
       switch route {

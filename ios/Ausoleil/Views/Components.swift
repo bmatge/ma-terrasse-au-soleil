@@ -81,11 +81,11 @@ struct Card<Content: View>: View {
     content
       .padding(16)
       .frame(maxWidth: .infinity, alignment: .leading)
-      .background(model.theme.bgCard, in: RoundedRectangle(cornerRadius: 16))
-      .overlay(RoundedRectangle(cornerRadius: 16)
-        .stroke(highlighted ? model.theme.accent.opacity(0.25) : model.theme.border, lineWidth: 1))
+      .background(model.theme.bgCard, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+      .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+        .stroke(highlighted ? model.theme.accent.opacity(0.35) : model.theme.border.opacity(0.7), lineWidth: 1))
       .compositingGroup()   // une seule ombre pour la carte, pas une par élément
-      .shadow(color: model.theme.shadow, radius: 6, y: 2)
+      .shadow(color: model.theme.shadow.opacity(0.6), radius: 10, y: 4)
   }
 }
 
@@ -101,6 +101,7 @@ struct FavoriteButton: View {
       model.toggleFavorite(id: id, nom: nom, adresse: adresse)
     } label: {
       Image(systemName: isFavorite ? "heart.fill" : "heart")
+        .symbolEffect(.bounce, value: isFavorite)
         .foregroundStyle(isFavorite ? Theme.favorite : model.theme.textMuted)
         .frame(width: 44, height: 44)
         .contentShape(Rectangle())
@@ -134,7 +135,8 @@ struct TerrasseCard: View {
 
   var body: some View {
     Card(highlighted: model.mode.matches(terrasse.status)) {
-      HStack(alignment: .top) {
+      HStack(alignment: .top, spacing: 12) {
+        StatusIcon(status: terrasse.status)
         VStack(alignment: .leading, spacing: 4) {
           HStack(spacing: 8) {
             Text(terrasse.displayName).font(.headline).foregroundStyle(model.theme.text)

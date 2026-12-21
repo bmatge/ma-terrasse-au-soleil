@@ -69,7 +69,7 @@ struct ResultsView: View {
       }
       .padding(20)
     }
-    .background(model.theme.bg)
+    .screenBackground()
     .navigationTitle(t(model.mode == .sun ? "results.sunTerraces" : "results.shadeTerraces"))
     .navigationBarTitleDisplayMode(.inline)
     .toolbar { ToolbarItem(placement: .topBarTrailing) { ModeToggle() } }

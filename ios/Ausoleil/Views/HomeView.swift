@@ -16,7 +16,7 @@ struct HomeView: View {
     ScrollView {
       VStack(alignment: .leading, spacing: 20) {
         HStack {
-          Text(t("app.title")).font(.title2.bold()).foregroundStyle(model.theme.text)
+          Text(t("app.title")).font(.system(.title2, design: .rounded, weight: .heavy)).foregroundStyle(model.theme.text)
             .lineLimit(1).minimumScaleFactor(0.7)
           Spacer()
           ModeToggle()
@@ -26,16 +26,16 @@ struct HomeView: View {
           .font(.subheadline).foregroundStyle(model.theme.textSoft)
         actions
         if let geoError { ErrorBanner(message: geoError) }
-        if !model.favorites.isEmpty { favorites }
+        favorites
         if !funFacts.isEmpty { funFact }
         ShareLink(item: Rules.shareURL(terrasseID: nil), message: Text(t("app.tagline"))) {
-          Label(t("home.share"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
+          Label(t("home.share"), systemImage: "square.and.arrow.up")
         }
-        .buttonStyle(.bordered)
+        .buttonStyle(SecondaryButtonStyle())
       }
       .padding(20)
     }
-    .background(model.theme.bg)
+    .screenBackground()
     .toolbar(.hidden, for: .navigationBar)
     .task(id: stationIndex) { await loadCounts() }
     .task { loadFunFacts() }
@@ -52,7 +52,7 @@ struct HomeView: View {
         stationButton("chevron.right", label: "common.nextStation", step: 1)
       }
       Text(count.map(String.init) ?? "…")
-        .font(.system(size: 56, weight: .bold, design: .rounded))
+        .font(.system(size: 72, weight: .heavy, design: .rounded))
         .contentTransition(.numericText())
       Text("\(t(count == 1 ? "home.terrasse_one" : "home.terrasse_other")) \(t(model.mode == .sun ? "home.terrasseSun" : "home.terrasseShade"))")
         .font(.headline)
@@ -60,10 +60,9 @@ struct HomeView: View {
         .font(.footnote).opacity(0.85)
     }
     .foregroundStyle(.white)
-    .padding(20)
+    .padding(.horizontal, 12).padding(.top, 10).padding(.bottom, 22)
     .frame(maxWidth: .infinity)
-    .background(model.theme.gradient, in: RoundedRectangle(cornerRadius: 20))
-    .shadow(color: model.theme.shadow, radius: 10, y: 4)
+    .background(HeroBackground())
     .accessibilityElement(children: .combine)
   }
 
@@ -85,39 +84,30 @@ struct HomeView: View {
         Task { await searchAroundMe() }
       } label: {
         Label(t(locating ? "home.locating" : "home.aroundMe"), systemImage: "location.fill")
-          .frame(maxWidth: .infinity).padding(.vertical, 6)
       }
-      .buttonStyle(.borderedProminent)
+      .buttonStyle(PrimaryButtonStyle())
       .disabled(locating)
       Button {
         model.tab = .search
       } label: {
         Label(t("home.choosePlace"), systemImage: "mappin.and.ellipse")
-          .frame(maxWidth: .infinity).padding(.vertical, 6)
       }
-      .buttonStyle(.bordered)
+      .buttonStyle(SecondaryButtonStyle())
     }
   }
 
+  @ViewBuilder
   private var favorites: some View {
-    VStack(alignment: .leading, spacing: 10) {
-      HStack {
-        Text(t("home.myFavorites")).font(.headline).foregroundStyle(model.theme.text)
-        Spacer()
-        Button(t("home.viewAll")) { model.tab = .favorites }.font(.footnote)
-      }
-      ForEach(model.favorites.prefix(3)) { favorite in
-        NavigationLink(value: Route.detail(id: favorite.id, date: ParisTime.isoDate(), hour: ParisTime.currentHourKey())) {
-          Card {
-            VStack(alignment: .leading, spacing: 2) {
-              Text(favorite.nom).font(.subheadline.weight(.semibold)).foregroundStyle(model.theme.text)
-              if let adresse = favorite.adresse {
-                Text(adresse).font(.caption).foregroundStyle(model.theme.textMuted)
-              }
-            }
-          }
+    if model.favorites.isEmpty {
+      FavoritesCallToAction()
+    } else {
+      VStack(alignment: .leading, spacing: 10) {
+        HStack {
+          SectionTitle(text: t("home.myFavorites"))
+          Spacer()
+          Button(t("home.viewAll")) { model.tab = .favorites }.font(.footnote.weight(.semibold))
         }
-        .buttonStyle(.plain)
+        ForEach(model.favorites.prefix(3)) { FavoriteRow(favorite: $0) }
       }
     }
   }
@@ -129,7 +119,8 @@ struct HomeView: View {
       Card {
         VStack(alignment: .leading, spacing: 6) {
           Label(t("home.didYouKnow"), systemImage: "lightbulb.fill")
-            .font(.footnote.weight(.semibold)).foregroundStyle(model.theme.accentDark)
+            .font(.footnote.weight(.bold)).foregroundStyle(model.theme.accentDark)
+            .symbolEffect(.bounce, value: funIndex)
           Text(funFacts[funIndex % funFacts.count])
             .font(.subheadline).foregroundStyle(model.theme.text).multilineTextAlignment(.leading)
           Text(t("home.tapForAnother")).font(.caption2).foregroundStyle(model.theme.textMuted)

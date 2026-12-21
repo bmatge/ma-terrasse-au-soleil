@@ -35,7 +35,7 @@ struct DetailView: View {
         .frame(maxWidth: .infinity).padding(.top, 80)
       }
     }
-    .background(model.theme.bg)
+    .screenBackground()
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
       ToolbarItem(placement: .topBarTrailing) { ModeToggle() }
@@ -56,14 +56,14 @@ struct DetailView: View {
         .frame(height: 220)
         .clipShape(RoundedRectangle(cornerRadius: 14))
       VStack(alignment: .leading, spacing: 10) {
-        Text(t("detail.sunlight").uppercased()).font(.caption.weight(.semibold)).foregroundStyle(model.theme.textSoft)
+        SectionTitle(text: t("detail.sunlight"))
         HourlyBar(hourly: hourly, hour: $hour)
       }
       dateSelector
       actions(terrasse)
       if let lookAround {
         VStack(alignment: .leading, spacing: 10) {
-          Text(t("detail.streetView").uppercased()).font(.caption.weight(.semibold)).foregroundStyle(model.theme.textSoft)
+          SectionTitle(text: t("detail.streetView"))
           LookAroundPreview(initialScene: lookAround)
             .frame(height: 200)
             .clipShape(RoundedRectangle(cornerRadius: 14))
@@ -106,7 +106,7 @@ struct DetailView: View {
     .foregroundStyle(.white)
     .padding(20)
     .frame(maxWidth: .infinity, alignment: .leading)
-    .background(model.theme.gradient, in: RoundedRectangle(cornerRadius: 20))
+    .background(HeroBackground())
   }
 
   private func roundButton(_ icon: String, label: String, action: @escaping () -> Void) -> some View {
@@ -173,15 +173,14 @@ struct DetailView: View {
           model.toggleFavorite(id: terrasse.id, nom: terrasse.nom, adresse: terrasse.adresse)
         } label: {
           Label(t(isFavorite ? "detail.removeFavorite" : "detail.addFavorite"), systemImage: isFavorite ? "heart.fill" : "heart")
-            .frame(maxWidth: .infinity).padding(.vertical, 4)
+            .symbolEffect(.bounce, value: isFavorite)
         }
-        .buttonStyle(.bordered)
-        .tint(isFavorite ? Theme.favorite : model.theme.accent)
+        .buttonStyle(SecondaryButtonStyle())
         ShareLink(item: Rules.shareURL(terrasseID: terrasse.id),
                   message: Text(Rules.shareText(name: terrasse.displayName, address: terrasse.adresse, mode: model.mode))) {
-          Label(t("detail.shareText"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity).padding(.vertical, 4)
+          Label(t("detail.shareText"), systemImage: "square.and.arrow.up")
         }
-        .buttonStyle(.borderedProminent)
+        .buttonStyle(PrimaryButtonStyle())
       }
       .font(.footnote.weight(.semibold))
       if let posterURL {

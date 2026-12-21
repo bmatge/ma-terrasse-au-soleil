@@ -27,6 +27,8 @@ final class AppModel {
   var tab: AppTab = .home
   var homePath: [Route] = []
   private(set) var favorites: [Favorite]
+  /// Présentation de première ouverture ; `-onboardingDone YES` au lancement la saute.
+  var showOnboarding = !UserDefaults.standard.bool(forKey: "onboardingDone")
 
   let api = APIClient()
   let location = LocationProvider()
@@ -54,6 +56,11 @@ final class AppModel {
         homePath = [.detail(id: id, date: UserDefaults.standard.string(forKey: "initialDate") ?? today, hour: hour)]
       }
     }
+  }
+
+  func finishOnboarding() {
+    UserDefaults.standard.set(true, forKey: "onboardingDone")
+    showOnboarding = false
   }
 
   var theme: ThemePalette { mode == .sun ? Theme.sun : Theme.shade }

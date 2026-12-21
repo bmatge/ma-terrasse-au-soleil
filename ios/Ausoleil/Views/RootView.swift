@@ -20,5 +20,10 @@ struct RootView: View {
         .tabItem { Label(t("nav.about"), systemImage: "info.circle") }
         .tag(AppTab.about)
     }
+    .sensoryFeedback(.selection, trigger: model.mode)
+    .sensoryFeedback(.impact(weight: .light), trigger: model.favorites.count)
+    .fullScreenCover(isPresented: $model.showOnboarding) {
+      OnboardingView().environment(model)
+    }
   }
 }

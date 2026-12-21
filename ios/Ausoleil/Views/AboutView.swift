@@ -34,6 +34,7 @@ struct AboutView: View {
         }
       }
       Section {
+        Button(t("ios.replayIntro")) { model.showOnboarding = true }
         Link(t("ios.blogOpen"), destination: APIClient.siteURL.appendingPathComponent("blog"))
         Link(t("about.sourceCode"), destination: URL(string: "https://github.com/bmatge/ma-terrasse-au-soleil")!)
       } footer: {

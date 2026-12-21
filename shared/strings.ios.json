@@ -126,5 +126,141 @@
     "de": "Dein Standort wird genutzt, um sonnige Terrassen in deiner Nähe zu finden. Er wird nicht gespeichert.",
     "ja": "現在地は、近くの日当たりのよいテラスを探すために使用されます。保存はされません。",
     "zh": "你的位置用于查找附近有阳光的露台，不会被保存。"
+  },
+  "ios.favCta.title": {
+    "fr": "Ta terrasse préférée, d'un coup d'œil",
+    "en": "Your favourite terrace at a glance",
+    "es": "Tu terraza favorita, de un vistazo",
+    "de": "Deine Lieblingsterrasse auf einen Blick",
+    "ja": "お気に入りのテラスをひと目で",
+    "zh": "一眼看到你最爱的露台"
+  },
+  "ios.favCta.text": {
+    "fr": "Ajoute un favori pour suivre son ensoleillement ici, et dans un widget sur ton écran d'accueil.",
+    "en": "Add a favourite to follow its sunshine here, and in a widget on your Home Screen.",
+    "es": "Añade un favorito para seguir su sol aquí y en un widget en tu pantalla de inicio.",
+    "de": "Füge einen Favoriten hinzu, um seine Sonne hier und in einem Widget auf deinem Home-Bildschirm zu verfolgen.",
+    "ja": "お気に入りを追加すると、ここやホーム画面のウィジェットで日当たりを確認できます。",
+    "zh": "添加收藏后，可在此处和主屏幕小组件中查看它的日照情况。"
+  },
+  "ios.favCta.button": {
+    "fr": "Trouver une terrasse",
+    "en": "Find a terrace",
+    "es": "Buscar una terraza",
+    "de": "Terrasse finden",
+    "ja": "テラスを探す",
+    "zh": "查找露台"
+  },
+  "ios.onboarding.skip": {
+    "fr": "Passer",
+    "en": "Skip",
+    "es": "Omitir",
+    "de": "Überspringen",
+    "ja": "スキップ",
+    "zh": "跳过"
+  },
+  "ios.onboarding.next": {
+    "fr": "Continuer",
+    "en": "Continue",
+    "es": "Continuar",
+    "de": "Weiter",
+    "ja": "続ける",
+    "zh": "继续"
+  },
+  "ios.onboarding.start": {
+    "fr": "C'est parti",
+    "en": "Let's go",
+    "es": "Vamos",
+    "de": "Los geht's",
+    "ja": "はじめる",
+    "zh": "开始"
+  },
+  "ios.onboarding.later": {
+    "fr": "Plus tard",
+    "en": "Not now",
+    "es": "Más tarde",
+    "de": "Später",
+    "ja": "あとで",
+    "zh": "以后再说"
+  },
+  "ios.onboarding.allowLocation": {
+    "fr": "Autoriser la position",
+    "en": "Allow location",
+    "es": "Permitir la ubicación",
+    "de": "Standort erlauben",
+    "ja": "位置情報を許可",
+    "zh": "允许使用位置"
+  },
+  "ios.onboarding.p1.title": {
+    "fr": "Le soleil, terrasse par terrasse",
+    "en": "Sunshine, terrace by terrace",
+    "es": "El sol, terraza a terraza",
+    "de": "Sonne, Terrasse für Terrasse",
+    "ja": "テラスごとの日当たり",
+    "zh": "每个露台的阳光"
+  },
+  "ios.onboarding.p1.text": {
+    "fr": "Au Soleil croise l'ombre des immeubles de Paris et la météo pour te dire quelles terrasses sont au soleil, maintenant.",
+    "en": "Au Soleil combines the shadows of Paris buildings with the weather to tell you which terraces are in the sun right now.",
+    "es": "Au Soleil cruza la sombra de los edificios de París con el tiempo para decirte qué terrazas están al sol ahora mismo.",
+    "de": "Au Soleil kombiniert die Schatten der Pariser Gebäude mit dem Wetter und zeigt dir, welche Terrassen gerade in der Sonne liegen.",
+    "ja": "Au Soleilはパリの建物の影と天気を組み合わせて、今どのテラスに日が当たっているかをお知らせします。",
+    "zh": "Au Soleil 结合巴黎建筑的阴影和天气，告诉你此刻哪些露台有阳光。"
+  },
+  "ios.onboarding.p2.title": {
+    "fr": "Soleil ou ombre, heure par heure",
+    "en": "Sun or shade, hour by hour",
+    "es": "Sol o sombra, hora a hora",
+    "de": "Sonne oder Schatten, Stunde für Stunde",
+    "ja": "日なたも日陰も、1時間ごとに",
+    "zh": "阳光或阴凉，逐小时查看"
+  },
+  "ios.onboarding.p2.text": {
+    "fr": "Choisis ton camp, parcours la journée et repère le meilleur créneau de chaque terrasse.",
+    "en": "Pick your side, browse the day and spot the best time slot for each terrace.",
+    "es": "Elige tu bando, recorre el día y encuentra la mejor franja de cada terraza.",
+    "de": "Wähle deine Seite, geh den Tag durch und finde das beste Zeitfenster jeder Terrasse.",
+    "ja": "モードを選び、一日の流れを見て、各テラスのベストな時間帯を見つけましょう。",
+    "zh": "选择你的偏好，浏览全天，找到每个露台的最佳时段。"
+  },
+  "ios.onboarding.p3.title": {
+    "fr": "Tes favoris, jusque sur l'écran d'accueil",
+    "en": "Your favourites, right on your Home Screen",
+    "es": "Tus favoritos, hasta en la pantalla de inicio",
+    "de": "Deine Favoriten, direkt auf dem Home-Bildschirm",
+    "ja": "お気に入りをホーム画面にも",
+    "zh": "收藏的露台，直达主屏幕"
+  },
+  "ios.onboarding.p3.text": {
+    "fr": "Garde tes terrasses préférées sous la main et pose le widget « Ma terrasse » pour suivre leur ensoleillement.",
+    "en": "Keep your favourite terraces close and add the “My terrace” widget to follow their sunshine.",
+    "es": "Ten tus terrazas favoritas a mano y añade el widget «Mi terraza» para seguir su sol.",
+    "de": "Behalte deine Lieblingsterrassen im Blick und füge das Widget „Meine Terrasse“ hinzu, um ihre Sonne zu verfolgen.",
+    "ja": "お気に入りのテラスを登録し、「マイテラス」ウィジェットで日当たりをチェックしましょう。",
+    "zh": "收藏喜欢的露台，并添加“我的露台”小组件来查看日照情况。"
+  },
+  "ios.onboarding.p4.title": {
+    "fr": "Les terrasses autour de toi",
+    "en": "Terraces around you",
+    "es": "Las terrazas a tu alrededor",
+    "de": "Terrassen in deiner Nähe",
+    "ja": "近くのテラス",
+    "zh": "你身边的露台"
+  },
+  "ios.onboarding.p4.text": {
+    "fr": "Autorise la position pour trouver les terrasses à deux pas. Elle n'est utilisée qu'au moment d'une recherche.",
+    "en": "Allow location to find terraces nearby. It is only used when you run a search.",
+    "es": "Permite la ubicación para encontrar terrazas cercanas. Solo se usa al hacer una búsqueda.",
+    "de": "Erlaube den Standort, um Terrassen in der Nähe zu finden. Er wird nur bei einer Suche verwendet.",
+    "ja": "位置情報を許可すると、近くのテラスを探せます。検索時にのみ使用されます。",
+    "zh": "允许使用位置即可查找附近的露台。仅在搜索时使用。"
+  },
+  "ios.replayIntro": {
+    "fr": "Revoir la présentation",
+    "en": "Replay the introduction",
+    "es": "Volver a ver la presentación",
+    "de": "Einführung erneut ansehen",
+    "ja": "紹介をもう一度見る",
+    "zh": "重新查看介绍"
   }
 }
