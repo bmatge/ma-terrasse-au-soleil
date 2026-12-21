@@ -2,7 +2,7 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from app.services.meteo import weather_summary
+from app.services.meteo import weather_status, weather_summary
 from app.services.timeline import _combined_status, _find_best_window
 
 PARIS_TZ = ZoneInfo("Europe/Paris")
@@ -55,6 +55,36 @@ class TestCombinedStatus:
     def test_soleil_zero_cloud(self):
         """Cloud cover 0 → soleil."""
         assert _combined_status(45.0, True, 0) == "soleil"
+
+    def test_strong_radiation_overrides_high_cloud(self):
+        """High cloud_cover but strong direct beam → soleil (thin-cloud case)."""
+        assert _combined_status(30.0, True, 100, direct_radiation=500.0) == "soleil"
+
+    def test_weak_radiation_keeps_couvert(self):
+        """High cloud_cover with weak direct beam → still couvert (real overcast)."""
+        assert _combined_status(30.0, True, 100, direct_radiation=30.0) == "couvert"
+
+    def test_radiation_default_preserves_cloud_behavior(self):
+        """Without radiation info, classification falls back to cloud cover."""
+        assert _combined_status(30.0, True, 85) == "couvert"
+
+    def test_shadow_wins_over_strong_radiation(self):
+        """Building shadow → ombre_batiment even if global radiation is strong."""
+        assert _combined_status(30.0, False, 100, direct_radiation=500.0) == "ombre_batiment"
+
+
+# ── weather_status ────────────────────────────────────────────────
+
+
+class TestWeatherStatus:
+    def test_high_cloud_is_couvert(self):
+        assert weather_status(100) == "couvert"
+
+    def test_strong_radiation_overrides_high_cloud(self):
+        assert weather_status(100, direct_radiation=500.0) == "degage"
+
+    def test_weak_radiation_keeps_couvert(self):
+        assert weather_status(100, direct_radiation=40.0) == "couvert"
 
 
 # ── _find_best_window ─────────────────────────────────────────────
