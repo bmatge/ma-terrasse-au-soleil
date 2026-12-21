@@ -28,3 +28,15 @@ Thumbs.db
 # Docker volumes
 pgdata/
 redisdata/
+
+# iOS : le projet Xcode est généré par XcodeGen (cd ios && xcodegen generate)
+ios/*.xcodeproj
+ios/build/
+ios/TerrasseKit/.build/
+ios/TerrasseKit/.swiftpm/
+DerivedData/
+xcuserdata/
+ios/Ausoleil/Info.plist
+ios/AusoleilWidget/Info.plist
+ios/Ausoleil/Ausoleil.entitlements
+ios/AusoleilWidget/AusoleilWidget.entitlements

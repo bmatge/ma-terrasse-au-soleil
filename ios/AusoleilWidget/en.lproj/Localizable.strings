@@ -1,0 +1,8 @@
+/* Généré par scripts/gen_shared.py : ne pas modifier à la main. */
+"ios.widget.noFavorite" = "Add a favourite terrace in the app";
+"ios.widget.noSunToday" = "No sun today";
+"ios.widget.sunFrom" = "Sun at {{time}}";
+"ios.widget.terrace.choose" = "Terrace";
+"ios.widget.terrace.description" = "Sunshine on a favourite terrace, hour by hour.";
+"ios.widget.terrace.name" = "My terrace";
+"ios.widget.unavailable" = "Data unavailable";

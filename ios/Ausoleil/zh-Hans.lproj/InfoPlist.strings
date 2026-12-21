@@ -1,0 +1,2 @@
+/* Généré par scripts/gen_shared.py : ne pas modifier à la main. */
+NSLocationWhenInUseUsageDescription = "你的位置用于查找附近有阳光的露台，不会被保存。";

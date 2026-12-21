@@ -1,0 +1,130 @@
+{
+  "ios.retry": {
+    "fr": "Réessayer",
+    "en": "Retry",
+    "es": "Reintentar",
+    "de": "Erneut versuchen",
+    "ja": "再試行",
+    "zh": "重试"
+  },
+  "ios.call": {
+    "fr": "Appeler",
+    "en": "Call",
+    "es": "Llamar",
+    "de": "Anrufen",
+    "ja": "電話する",
+    "zh": "拨打电话"
+  },
+  "ios.openSettings": {
+    "fr": "Ouvrir les réglages",
+    "en": "Open Settings",
+    "es": "Abrir Ajustes",
+    "de": "Einstellungen öffnen",
+    "ja": "設定を開く",
+    "zh": "打开设置"
+  },
+  "ios.placeCard": {
+    "fr": "Fiche dans Plans",
+    "en": "Place card in Maps",
+    "es": "Ficha en Mapas",
+    "de": "Ortskarte in Karten",
+    "ja": "マップで詳細を見る",
+    "zh": "在地图中查看"
+  },
+  "ios.radius": {
+    "fr": "Rayon",
+    "en": "Radius",
+    "es": "Radio",
+    "de": "Radius",
+    "ja": "半径",
+    "zh": "范围"
+  },
+  "ios.terraceCount": {
+    "fr": "{{count}} terrasses",
+    "en": "{{count}} terraces",
+    "es": "{{count}} terrazas",
+    "de": "{{count}} Terrassen",
+    "ja": "テラス{{count}}か所",
+    "zh": "{{count}} 个露台"
+  },
+  "ios.blogOpen": {
+    "fr": "Lire le blog",
+    "en": "Read the blog",
+    "es": "Leer el blog",
+    "de": "Blog lesen",
+    "ja": "ブログを読む",
+    "zh": "阅读博客"
+  },
+  "ios.weatherCredit": {
+    "fr": "Météo : Open-Meteo",
+    "en": "Weather: Open-Meteo",
+    "es": "Tiempo: Open-Meteo",
+    "de": "Wetter: Open-Meteo",
+    "ja": "天気：Open-Meteo",
+    "zh": "天气：Open-Meteo"
+  },
+  "ios.widget.terrace.name": {
+    "fr": "Ma terrasse",
+    "en": "My terrace",
+    "es": "Mi terraza",
+    "de": "Meine Terrasse",
+    "ja": "お気に入りのテラス",
+    "zh": "我的露台"
+  },
+  "ios.widget.terrace.description": {
+    "fr": "L'ensoleillement d'une terrasse favorite, heure par heure.",
+    "en": "Sunshine on a favourite terrace, hour by hour.",
+    "es": "El sol en una terraza favorita, hora a hora.",
+    "de": "Sonne auf einer Lieblingsterrasse, Stunde für Stunde.",
+    "ja": "お気に入りのテラスの日当たりを時間ごとに表示します。",
+    "zh": "逐小时查看收藏露台的日照情况。"
+  },
+  "ios.widget.terrace.choose": {
+    "fr": "Terrasse",
+    "en": "Terrace",
+    "es": "Terraza",
+    "de": "Terrasse",
+    "ja": "テラス",
+    "zh": "露台"
+  },
+  "ios.widget.noFavorite": {
+    "fr": "Ajoute une terrasse en favori dans l'app",
+    "en": "Add a favourite terrace in the app",
+    "es": "Añade una terraza favorita en la app",
+    "de": "Füge in der App eine Lieblingsterrasse hinzu",
+    "ja": "アプリでテラスをお気に入りに追加してください",
+    "zh": "请在应用中收藏一个露台"
+  },
+  "ios.widget.unavailable": {
+    "fr": "Données indisponibles",
+    "en": "Data unavailable",
+    "es": "Datos no disponibles",
+    "de": "Daten nicht verfügbar",
+    "ja": "データを取得できません",
+    "zh": "暂无数据"
+  },
+  "ios.widget.sunFrom": {
+    "fr": "Soleil à {{time}}",
+    "en": "Sun at {{time}}",
+    "es": "Sol a las {{time}}",
+    "de": "Sonne ab {{time}}",
+    "ja": "{{time}}から日なた",
+    "zh": "{{time}} 起有阳光"
+  },
+  "ios.widget.noSunToday": {
+    "fr": "Pas de soleil aujourd'hui",
+    "en": "No sun today",
+    "es": "Hoy sin sol",
+    "de": "Heute keine Sonne",
+    "ja": "今日は日が当たりません",
+    "zh": "今天没有阳光"
+  },
+  "ios.locationUsage": {
+    "fr": "Ta position sert à trouver les terrasses au soleil autour de toi. Elle n'est pas conservée.",
+    "en": "Your location is used to find sunny terraces around you. It is not stored.",
+    "es": "Tu ubicación sirve para encontrar terrazas al sol cerca de ti. No se guarda.",
+    "de": "Dein Standort wird genutzt, um sonnige Terrassen in deiner Nähe zu finden. Er wird nicht gespeichert.",
+    "ja": "現在地は、近くの日当たりのよいテラスを探すために使用されます。保存はされません。",
+    "zh": "你的位置用于查找附近有阳光的露台，不会被保存。"
+  }
+}
