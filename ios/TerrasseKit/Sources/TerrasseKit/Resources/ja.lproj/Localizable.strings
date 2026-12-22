@@ -108,6 +108,8 @@
 "home.viewAll" = "すべて表示 →";
 "ios.blogOpen" = "ブログを読む";
 "ios.call" = "電話する";
+"ios.contactIntro" = "ご質問、掲載されていないテラス、誤りなどは、サポートページからお知らせください。";
+"ios.contactLink" = "サポートページを開く";
 "ios.favCta.button" = "テラスを探す";
 "ios.favCta.text" = "お気に入りを追加すると、ここやホーム画面のウィジェットで日当たりを確認できます。";
 "ios.favCta.title" = "お気に入りのテラスをひと目で";

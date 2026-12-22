@@ -108,6 +108,8 @@
 "home.viewAll" = "查看全部 →";
 "ios.blogOpen" = "阅读博客";
 "ios.call" = "拨打电话";
+"ios.contactIntro" = "有疑问、缺少露台或发现错误？请通过支持页面联系我们。";
+"ios.contactLink" = "打开支持页面";
 "ios.favCta.button" = "查找露台";
 "ios.favCta.text" = "添加收藏后，可在此处和主屏幕小组件中查看它的日照情况。";
 "ios.favCta.title" = "一眼看到你最爱的露台";

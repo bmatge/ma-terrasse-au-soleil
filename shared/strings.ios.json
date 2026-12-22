@@ -262,5 +262,21 @@
     "de": "Einführung erneut ansehen",
     "ja": "紹介をもう一度見る",
     "zh": "重新查看介绍"
+  },
+  "ios.contactIntro": {
+    "fr": "Une question, une terrasse manquante ou une erreur ? Écris-nous depuis la page d'assistance.",
+    "en": "A question, a missing terrace or a mistake? Write to us from the support page.",
+    "es": "¿Una pregunta, una terraza que falta o un error? Escríbenos desde la página de ayuda.",
+    "de": "Eine Frage, eine fehlende Terrasse oder ein Fehler? Schreib uns über die Hilfeseite.",
+    "ja": "ご質問、掲載されていないテラス、誤りなどは、サポートページからお知らせください。",
+    "zh": "有疑问、缺少露台或发现错误？请通过支持页面联系我们。"
+  },
+  "ios.contactLink": {
+    "fr": "Ouvrir la page d'assistance",
+    "en": "Open the support page",
+    "es": "Abrir la página de ayuda",
+    "de": "Hilfeseite öffnen",
+    "ja": "サポートページを開く",
+    "zh": "打开支持页面"
   }
 }

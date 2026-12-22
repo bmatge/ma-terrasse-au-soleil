@@ -108,6 +108,8 @@
 "home.viewAll" = "View all →";
 "ios.blogOpen" = "Read the blog";
 "ios.call" = "Call";
+"ios.contactIntro" = "A question, a missing terrace or a mistake? Write to us from the support page.";
+"ios.contactLink" = "Open the support page";
 "ios.favCta.button" = "Find a terrace";
 "ios.favCta.text" = "Add a favourite to follow its sunshine here, and in a widget on your Home Screen.";
 "ios.favCta.title" = "Your favourite terrace at a glance";

@@ -108,6 +108,8 @@
 "home.viewAll" = "Ver todo →";
 "ios.blogOpen" = "Leer el blog";
 "ios.call" = "Llamar";
+"ios.contactIntro" = "¿Una pregunta, una terraza que falta o un error? Escríbenos desde la página de ayuda.";
+"ios.contactLink" = "Abrir la página de ayuda";
 "ios.favCta.button" = "Buscar una terraza";
 "ios.favCta.text" = "Añade un favorito para seguir su sol aquí y en un widget en tu pantalla de inicio.";
 "ios.favCta.title" = "Tu terraza favorita, de un vistazo";

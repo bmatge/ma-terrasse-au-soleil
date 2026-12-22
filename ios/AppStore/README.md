@@ -81,7 +81,8 @@ détaillés dans la politique publiée (<https://apps.matge.com/ausoleil/confide
 - Aucun compte, aucune publicité, aucun outil de mesure, aucun suivi.
 - Position : envoyée au serveur d'ausoleil.app uniquement sur « Autour de moi », pour répondre à la
   recherche ; non enregistrée en base, non rattachée à un identifiant.
-- Formulaire de contact : nom, message et adresse e-mail facultative, transmis par e-mail.
+- Pas de formulaire de contact dans l'app (retiré le 22 décembre 2026) : l'onglet Infos renvoie vers la
+  page d'assistance du site. L'app ne demande donc ni nom ni adresse e-mail.
 - Les journaux d'accès du serveur (adresse IP, adresse demandée) : durée de conservation à vérifier avant
   de répondre « aucune donnée collectée ».
 
@@ -112,7 +113,7 @@ Déroulé, environ une minute et demie, avec le build envoyé à Apple (TestFlig
 5. Ouvrir une terrasse : frise heure par heure, carte 3D, Look Around, itinéraire.
 6. Toucher le cœur, revenir à l'accueil : le favori apparaît avec son état.
 7. « Autour de moi » (à Paris, la liste se remplit).
-8. « À propos » : sources des données, formulaire de contact.
+8. « À propos » : sources des données, lien vers la page d'assistance.
 9. Retour à l'écran d'accueil de l'iPhone, ajout du widget « Ma terrasse ».
 
 ## Reste à faire avant de soumettre

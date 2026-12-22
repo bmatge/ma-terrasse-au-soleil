@@ -3,14 +3,8 @@ import TerrasseKit
 
 struct AboutView: View {
   @Environment(AppModel.self) private var model
-  @State private var name = ""
-  @State private var email = ""
-  @State private var message = ""
-  @State private var sending = false
-  @State private var outcome: Bool?
-
-  private var canSend: Bool {
-    !name.trimmingCharacters(in: .whitespaces).isEmpty && !message.trimmingCharacters(in: .whitespaces).isEmpty && !sending
+  private var supportURL: URL {
+    URL(string: L10n.languageCode == "fr" ? "https://apps.matge.com/ausoleil/" : "https://apps.matge.com/en/ausoleil/")!
   }
 
   var body: some View {
@@ -22,16 +16,8 @@ struct AboutView: View {
         paragraph("about.whyMissingTitle", ["about.whyMissing"])
       }
       Section(t("contact.title")) {
-        Text(t("contact.intro")).font(.footnote).foregroundStyle(model.theme.textSoft)
-        TextField(t("contact.namePlaceholder"), text: $name).textContentType(.givenName)
-        TextField(t("contact.emailPlaceholder"), text: $email)
-          .textContentType(.emailAddress).keyboardType(.emailAddress).textInputAutocapitalization(.never)
-        TextField(t("contact.messagePlaceholder"), text: $message, axis: .vertical).lineLimit(4...8)
-        Button(t(sending ? "contact.sending" : "contact.send")) { Task { await send() } }.disabled(!canSend)
-        if let outcome {
-          Text(t(outcome ? "contact.sent" : "contact.error"))
-            .font(.footnote).foregroundStyle(outcome ? model.theme.accentDark : Theme.alertText)
-        }
+        Text(t("ios.contactIntro")).font(.footnote).foregroundStyle(model.theme.textSoft)
+        Link(t("ios.contactLink"), destination: supportURL)
       }
       Section {
         Button(t("ios.replayIntro")) { model.showOnboarding = true }
@@ -54,17 +40,5 @@ struct AboutView: View {
       ForEach(bodies, id: \.self) { Text(t($0)).font(.footnote).foregroundStyle(model.theme.textSoft) }
     }
     .padding(.vertical, 4)
-  }
-
-  private func send() async {
-    sending = true
-    defer { sending = false }
-    do {
-      try await model.api.sendContact(name: name, email: email, message: message)
-      outcome = true
-      message = ""
-    } catch {
-      outcome = false
-    }
   }
 }

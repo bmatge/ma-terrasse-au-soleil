@@ -48,14 +48,6 @@ public struct APIClient: Sendable {
     try await data(for: request("terrasses/\(terrasseID)/poster", [:]))
   }
 
-  public func sendContact(name: String, email: String, message: String) async throws {
-    var req = try request("contact", [:])
-    req.httpMethod = "POST"
-    req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-    req.httpBody = try JSONEncoder().encode(["name": name, "email": email, "message": message])
-    _ = try await data(for: req)
-  }
-
   // MARK: - Interne
 
   func request(_ path: String, _ params: [String: String]) throws -> URLRequest {

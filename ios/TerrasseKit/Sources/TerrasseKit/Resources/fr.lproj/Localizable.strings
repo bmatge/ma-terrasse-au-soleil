@@ -108,6 +108,8 @@
 "home.viewAll" = "Voir tout →";
 "ios.blogOpen" = "Lire le blog";
 "ios.call" = "Appeler";
+"ios.contactIntro" = "Une question, une terrasse manquante ou une erreur ? Écris-nous depuis la page d'assistance.";
+"ios.contactLink" = "Ouvrir la page d'assistance";
 "ios.favCta.button" = "Trouver une terrasse";
 "ios.favCta.text" = "Ajoute un favori pour suivre son ensoleillement ici, et dans un widget sur ton écran d'accueil.";
 "ios.favCta.title" = "Ta terrasse préférée, d'un coup d'œil";

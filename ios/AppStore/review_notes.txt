@@ -30,5 +30,5 @@ Not a regulated industry. The data is public open data, reused under its open li
 
 6. ACCOUNTS, USER CONTENT, PURCHASES
 - No account creation, so no login and no account deletion flow.
-- No user-generated content is published or shared between users. The only free-text field is the contact form, which sends a private message to the developer.
+- No user-generated content: the app has no free-text field other than the place search. To contact us, the About tab links to the support web page.
 - No In-App Purchase, no subscription, no paid content.
