@@ -101,6 +101,25 @@ async def test_nearby_nominal(client):
     data = resp.json()
     assert data["meteo"]["status"] == "degage"
     assert len(data["terrasses"]) == 1
+    assert data["terrasses"][0]["has_profile"] is True
+
+
+@pytest.mark.asyncio
+async def test_nearby_exposes_missing_profile(client):
+    """has_profile=False must reach the client (it drives the "estimated" label)."""
+    mock_result = {
+        "meteo": {"cloud_cover": 30, "status": "degage", "precipitation_probability": 0, "uv_index": 4.0},
+        "terrasses": [
+            {"id": 2, "nom": "Sans Profil", "nom_commercial": None,
+             "adresse": None, "lat": 48.853, "lon": 2.370,
+             "distance_m": 50, "status": "soleil", "soleil_jusqua": None,
+             "has_profile": False},
+        ],
+    }
+    with patch("app.routers.terrasses.find_nearby_terrasses", new_callable=AsyncMock, return_value=mock_result):
+        resp = await client.get("/api/terrasses/nearby", params={"lat": 48.853, "lon": 2.369})
+    assert resp.status_code == 200
+    assert resp.json()["terrasses"][0]["has_profile"] is False
 
 
 @pytest.mark.asyncio

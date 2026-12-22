@@ -6,6 +6,8 @@ class MeteoInfo(BaseModel):
     status: str
     precipitation_probability: int
     uv_index: float
+    # False au-delà des prévisions météo : statuts estimés sans nuages.
+    forecast_available: bool = True
 
 
 class NearbyTerrasse(BaseModel):
@@ -18,6 +20,7 @@ class NearbyTerrasse(BaseModel):
     distance_m: int
     status: str
     soleil_jusqua: str | None
+    has_profile: bool = True
     price_level: int | None = None
     place_type: str | None = None
     rating: float | None = None

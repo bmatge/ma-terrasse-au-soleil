@@ -163,7 +163,8 @@
     "partlyCloudy": "Partly cloudy",
     "overcast": "Overcast",
     "clouds": "clouds",
-    "noTerraces": "No terraces found in this area"
+    "noTerraces": "No terraces found in this area",
+    "noForecast": "Weather forecast unavailable — sunshine estimated without clouds"
   },
   "uv": {
     "low": "Low",

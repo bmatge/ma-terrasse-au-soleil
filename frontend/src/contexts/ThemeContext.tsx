@@ -1,36 +1,31 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
+import { TOKENS } from "../generated/shared";
 
 export type Mode = "sun" | "shade";
 
+/** Couleurs : source unique dans shared/tokens.json (générées dans ../generated/shared). */
+type ThemeTokens = typeof TOKENS.themes.sun;
+
+function toRgba(hex: string, opacity: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${opacity})`;
+}
+
+function buildTheme(tk: ThemeTokens) {
+  return {
+    bg: tk.bg, bgCard: tk.bgCard,
+    accent: tk.accent, accentLight: tk.accentLight, accentDark: tk.accentDark,
+    text: tk.text, textSoft: tk.textSoft, textMuted: tk.textMuted,
+    border: tk.border,
+    badge: tk.badge, badgeText: tk.badgeText,
+    gradient: `linear-gradient(135deg, ${tk.gradientFrom} 0%, ${tk.gradientTo} 100%)`,
+    shadow: toRgba(tk.shadowColor, tk.shadowOpacity),
+  };
+}
+
 export const themes = {
-  sun: {
-    // contrast ratios on #FFFFFF / #FFFBF2 bg
-    bg: "#FFFBF2", bgCard: "#FFFFFF",
-    accent: "#B45309",        // amber-700  — 5.1:1 on white
-    accentLight: "#FEF3C7",
-    accentDark: "#92400E",    // amber-900  — 8.8:1 on white
-    text: "#1C1917",          // stone-900  — 18:1
-    textSoft: "#57534E",      // stone-600  — 6.5:1
-    textMuted: "#78716C",     // stone-500  — 4.8:1
-    border: "#E7E0D5",
-    badge: "#FDE68A", badgeText: "#78350F",  // 7.1:1
-    gradient: "linear-gradient(135deg, #B45309 0%, #92400E 100%)",  // white text 5.1:1
-    shadow: "rgba(180,83,9,0.15)",
-  },
-  shade: {
-    // contrast ratios on #FFFFFF / #F0F4F8 bg
-    bg: "#F0F4F8", bgCard: "#FFFFFF",
-    accent: "#2563EB",        // blue-600   — 5.3:1 on white
-    accentLight: "#DBEAFE",
-    accentDark: "#1D4ED8",    // blue-700   — 7.0:1 on white
-    text: "#1E293B",          // slate-900  — 14:1
-    textSoft: "#475569",      // slate-600  — 6.6:1
-    textMuted: "#64748B",     // slate-500  — 4.2:1
-    border: "#CBD5E1",
-    badge: "#BFDBFE", badgeText: "#1E40AF",  // 6.2:1
-    gradient: "linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)",  // white text 5.3:1
-    shadow: "rgba(29,78,216,0.15)",
-  },
+  sun: buildTheme(TOKENS.themes.sun),
+  shade: buildTheme(TOKENS.themes.shade),
 };
 
 export type Theme = typeof themes.sun;

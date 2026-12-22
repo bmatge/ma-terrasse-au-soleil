@@ -163,7 +163,8 @@
     "partlyCloudy": "Teilweise bewölkt",
     "overcast": "Bedeckt",
     "clouds": "Wolken",
-    "noTerraces": "Keine Terrassen in diesem Bereich gefunden"
+    "noTerraces": "Keine Terrassen in diesem Bereich gefunden",
+    "noForecast": "Wettervorhersage nicht verfügbar — Sonnenschein ohne Wolken geschätzt"
   },
   "uv": {
     "low": "Niedrig",

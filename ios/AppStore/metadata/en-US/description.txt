@@ -1,0 +1,31 @@
+Sitting at a café terrace is the most Parisian thing you can do. But Paris streets are narrow and its buildings tall: a terrace bathed in sunlight at noon can be deep in shadow an hour later.
+
+Au Soleil (“in the sun”) tells you which Paris terraces are sunny, and when. For each one, the app works out the shadows cast by the surrounding buildings, hour by hour, and combines them with the weather forecast.
+
+AT A GLANCE
+• Sunny terraces around you, right now.
+• Search by address, metro station or terrace name: type your hotel's address to see what is nearby.
+• Pick any day and time: this lunchtime, this evening, next Saturday.
+• Browse as a list or on the map, and filter cafés, bars and restaurants.
+
+FOR EACH TERRACE
+• Sunshine hour by hour, from 9 am to 7 pm.
+• The best time slot of the day.
+• A 3D map showing where the sun comes from.
+• UV index, walking directions in Apple Maps, phone number and website when available.
+
+SUN OR SHADE
+Heatwave? Switch to Shade mode and the app shows you the terraces that stay cool.
+
+YOUR PLACES
+• Save your favourite terraces and see their sunshine from the home screen.
+• Add the “My terrace” widget to your Home Screen or Lock Screen.
+• Share a terrace with your travel companions to set the meeting point.
+
+GOOD TO KNOW
+• The app covers the city of Paris. Terraces come from the permits published by the City of Paris.
+• Sunshine is an estimate, based on building data (IGN) and weather forecasts (Open-Meteo). Trees, awnings and parasols are not taken into account.
+• An Internet connection is required.
+• Available in English, French, Spanish, German, Japanese and Chinese. Place names and addresses are shown in French, as on the street.
+
+Free. No account, no ads, no analytics.

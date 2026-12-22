@@ -1,0 +1,2 @@
+/* Généré par scripts/gen_shared.py : ne pas modifier à la main. */
+NSLocationWhenInUseUsageDescription = "Ta position sert à trouver les terrasses au soleil autour de toi. Elle n'est pas conservée.";

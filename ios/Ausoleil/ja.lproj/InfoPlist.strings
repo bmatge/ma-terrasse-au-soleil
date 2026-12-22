@@ -1,0 +1,2 @@
+/* Généré par scripts/gen_shared.py : ne pas modifier à la main. */
+NSLocationWhenInUseUsageDescription = "現在地は、近くの日当たりのよいテラスを探すために使用されます。保存はされません。";

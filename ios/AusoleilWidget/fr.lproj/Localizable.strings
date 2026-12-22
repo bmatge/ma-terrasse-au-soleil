@@ -1,0 +1,8 @@
+/* Généré par scripts/gen_shared.py : ne pas modifier à la main. */
+"ios.widget.noFavorite" = "Ajoute une terrasse en favori dans l'app";
+"ios.widget.noSunToday" = "Pas de soleil aujourd'hui";
+"ios.widget.sunFrom" = "Soleil à {{time}}";
+"ios.widget.terrace.choose" = "Terrasse";
+"ios.widget.terrace.description" = "L'ensoleillement d'une terrasse favorite, heure par heure.";
+"ios.widget.terrace.name" = "Ma terrasse";
+"ios.widget.unavailable" = "Données indisponibles";

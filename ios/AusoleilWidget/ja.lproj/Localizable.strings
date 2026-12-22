@@ -1,0 +1,8 @@
+/* Généré par scripts/gen_shared.py : ne pas modifier à la main. */
+"ios.widget.noFavorite" = "アプリでテラスをお気に入りに追加してください";
+"ios.widget.noSunToday" = "今日は日が当たりません";
+"ios.widget.sunFrom" = "{{time}}から日なた";
+"ios.widget.terrace.choose" = "テラス";
+"ios.widget.terrace.description" = "お気に入りのテラスの日当たりを時間ごとに表示します。";
+"ios.widget.terrace.name" = "お気に入りのテラス";
+"ios.widget.unavailable" = "データを取得できません";

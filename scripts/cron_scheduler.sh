@@ -13,6 +13,8 @@ while true; do
     CURRENT_MIN=$(date +%M)
 
     if [ "$CURRENT_HOUR" -eq "$CRON_HOUR" ] && [ "$CURRENT_MIN" -eq "0" ]; then
+        sh /app/scripts/purge_access_logs.sh
+
         echo "[scheduler] $(date '+%Y-%m-%d %H:%M:%S') — Lancement du pipeline"
         cd /app && python -m data.update_pipeline > "$LOG_FILE" 2>&1
         EXIT_CODE=$?

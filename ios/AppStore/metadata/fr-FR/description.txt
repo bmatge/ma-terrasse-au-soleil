@@ -1,0 +1,30 @@
+Tu sors du boulot, il fait beau, tu veux un verre au soleil. Mais quelle terrasse est encore au soleil à 18 h, et laquelle est déjà dans l'ombre de l'immeuble d'en face ?
+
+Au soleil répond à cette question pour les terrasses de Paris. Pour chacune, l'app calcule l'ombre portée par les bâtiments qui l'entourent, heure par heure, et la croise avec la météo.
+
+EN UN COUP D'ŒIL
+• Les terrasses au soleil autour de toi, maintenant.
+• Une recherche par adresse, par station de métro ou par nom de terrasse.
+• L'heure et le jour de ton choix : ce midi, ce soir, samedi prochain.
+• La liste ou la carte, avec des filtres par type de lieu.
+
+POUR CHAQUE TERRASSE
+• Son ensoleillement heure par heure, de 9 h à 19 h.
+• Le meilleur créneau de la journée.
+• Une carte en relief qui montre d'où vient le soleil.
+• L'indice UV, l'itinéraire à pied dans Plans, le téléphone et le site quand ils sont connus.
+
+SOLEIL OU OMBRE
+En pleine canicule, passe en mode Ombre : l'app te montre les terrasses au frais.
+
+TES ADRESSES
+• Garde tes terrasses préférées en favoris et retrouve leur ensoleillement dès l'accueil.
+• Le widget « Ma terrasse » l'affiche sur l'écran d'accueil et l'écran verrouillé.
+• Partage une terrasse avec tes amis pour fixer le rendez-vous.
+
+BON À SAVOIR
+• L'app couvre Paris. Les terrasses sont celles des autorisations publiées par la Ville de Paris.
+• L'ensoleillement est une estimation, calculée à partir des bâtiments (données IGN) et des prévisions météo (Open-Meteo). Les arbres, les stores et les parasols ne sont pas pris en compte.
+• Une connexion Internet est nécessaire.
+
+Gratuit, sans compte, sans publicité, sans mesure d'audience.

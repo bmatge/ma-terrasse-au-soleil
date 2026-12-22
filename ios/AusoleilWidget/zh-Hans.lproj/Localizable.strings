@@ -1,0 +1,8 @@
+/* Généré par scripts/gen_shared.py : ne pas modifier à la main. */
+"ios.widget.noFavorite" = "请在应用中收藏一个露台";
+"ios.widget.noSunToday" = "今天没有阳光";
+"ios.widget.sunFrom" = "{{time}} 起有阳光";
+"ios.widget.terrace.choose" = "露台";
+"ios.widget.terrace.description" = "逐小时查看收藏露台的日照情况。";
+"ios.widget.terrace.name" = "我的露台";
+"ios.widget.unavailable" = "暂无数据";

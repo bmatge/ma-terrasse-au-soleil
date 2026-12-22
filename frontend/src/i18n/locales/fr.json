@@ -163,7 +163,8 @@
     "partlyCloudy": "Éclaircies",
     "overcast": "Ciel couvert",
     "clouds": "nuages",
-    "noTerraces": "Aucune terrasse trouvée dans ce périmètre"
+    "noTerraces": "Aucune terrasse trouvée dans ce périmètre",
+    "noForecast": "Prévisions météo indisponibles — ensoleillement estimé sans nuages"
   },
   "uv": {
     "low": "Faible",

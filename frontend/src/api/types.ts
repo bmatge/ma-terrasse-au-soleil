@@ -53,6 +53,8 @@ export interface TimelineResponse {
 }
 
 export interface MeteoInfo {
+  /** false au-delà des prévisions météo : statuts estimés sans nuages. */
+  forecast_available?: boolean;
   cloud_cover: number;
   status: string;
   precipitation_probability: number;
