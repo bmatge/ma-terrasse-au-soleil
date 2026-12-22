@@ -94,8 +94,8 @@ aux nouvelles apps (règle 2.1 « Information Needed », reçue pour deux autres
 objet et public, accès aux fonctions, services externes, différences régionales, données de tiers,
 comptes / contenus / achats.
 
-À coller dans « Informations utiles à la vérification de l'app » > Notes. L'API refuse la mise à jour
-tant que les coordonnées de contact ne sont pas saisies.
+Enregistré dans App Store Connect le 22 décembre 2026, avec les coordonnées de contact (les mêmes que
+pour Ball Drop Duel). L'API refuse toute mise à jour des notes sans ces coordonnées.
 
 ### Vidéo à joindre
 
@@ -117,6 +117,7 @@ Déroulé, environ une minute et demie, avec le build envoyé à Apple (TestFlig
 
 ## Reste à faire avant de soumettre
 
-- Coordonnées de contact pour la vérification, questionnaire de confidentialité, disponibilité par pays.
+- Questionnaire de confidentialité (réponses ci-dessus) et vidéo à joindre aux notes de vérification.
+- Disponibilité : ouverte dans les 175 pays et dans les futurs, prix gratuit.
 - Envoi d'un build (`bin/iosapp archive ausoleil` puis `upload`, depuis `iosapp-platform`), sur demande.
 - Relecture du japonais et du chinois.
