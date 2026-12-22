@@ -190,9 +190,11 @@ async def find_nearby(
                     COUNT(*) AS terrasse_count,
                     ROUND(SUM(COALESCE(longueur, 0) * COALESCE(largeur, 0))::numeric, 1) AS surface_m2,
                     array_agg(id ORDER BY id) AS all_ids,
-                    array_agg(profile ORDER BY id) AS all_profiles,
-                    array_agg(lat ORDER BY id) AS all_lats,
-                    array_agg(lon ORDER BY id) AS all_lons
+                    -- array_agg refuse un tableau NULL : les terrasses sans profil d'horizon
+                    -- sont écartées des trois listes, qui restent alignées entre elles.
+                    array_agg(profile ORDER BY id) FILTER (WHERE profile IS NOT NULL) AS all_profiles,
+                    array_agg(lat ORDER BY id) FILTER (WHERE profile IS NOT NULL) AS all_lats,
+                    array_agg(lon ORDER BY id) FILTER (WHERE profile IS NOT NULL) AS all_lons
                 FROM nearby
                 GROUP BY group_key
             ) agg ON agg.group_key = r.group_key
