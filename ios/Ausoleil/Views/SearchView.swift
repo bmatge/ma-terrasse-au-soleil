@@ -21,6 +21,9 @@ struct SearchView: View {
   @State private var searching = false
   @State private var selectedTerrasseID: Int?
   @State private var coordinates: (lat: Double, lon: Double)?
+  /// Texte placé dans le champ par un choix (suggestion ou position) : tant que le champ
+  /// le contient encore, le choix reste valable.
+  @State private var chosenText: String?
   @State private var day = AppClock.now
   @State private var hour = AppClock.hourKey
   @State private var radius = SharedRules.defaultRadiusM
@@ -87,7 +90,13 @@ struct SearchView: View {
         .focused($focused)
         .autocorrectionDisabled()
         .submitLabel(.search)
-        .onChange(of: query) { selectedTerrasseID = nil; coordinates = nil }
+        .onChange(of: query) {
+          // Choisir une suggestion modifie aussi le champ : seule une vraie saisie annule le choix.
+          guard query != chosenText else { return }
+          chosenText = nil
+          selectedTerrasseID = nil
+          coordinates = nil
+        }
       if searching { ProgressView() }
       Button {
         Task { await useMyPosition() }
@@ -141,6 +150,7 @@ struct SearchView: View {
   }
 
   private func reset() {
+    chosenText = nil
     query = ""
     suggestions = []
     selectedTerrasseID = nil
@@ -174,12 +184,15 @@ struct SearchView: View {
     focused = false
     switch suggestion {
     case .terrasse(let terrasse):
+      chosenText = terrasse.displayName
       query = terrasse.displayName
       selectedTerrasseID = terrasse.id
     case .address(let address):
+      chosenText = address.label
       query = address.label
       coordinates = (address.lat, address.lon)
     case .metro(let station):
+      chosenText = station
       query = station
       Task {
         if let first = try? await model.api.geocode("métro \(station), Paris").first {
@@ -197,6 +210,7 @@ struct SearchView: View {
     defer { locating = false }
     do {
       let coordinate = try await model.location.current()
+      chosenText = t("common.myPosition")
       query = t("common.myPosition")
       coordinates = (coordinate.latitude, coordinate.longitude)
       suggestions = []
