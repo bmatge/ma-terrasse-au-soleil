@@ -89,9 +89,31 @@ détaillés dans la politique publiée (<https://apps.matge.com/ausoleil/confide
 
 ## Notes pour la vérification
 
-Enregistrées en anglais dans App Store Connect : pas de compte, app cliente de <https://ausoleil.app>,
-parcours d'essai par une station de métro (l'app ne couvre que Paris), widget, et rappel qu'en décembre
-la plupart des terrasses sont à l'ombre. Les coordonnées de contact de la vérification restent à saisir.
+Texte complet en anglais dans `review_notes.txt`. Il répond d'avance aux sept points qu'Apple demande
+aux nouvelles apps (règle 2.1 « Information Needed », reçue pour deux autres apps le 21 décembre 2026) :
+objet et public, accès aux fonctions, services externes, différences régionales, données de tiers,
+comptes / contenus / achats.
+
+À coller dans « Informations utiles à la vérification de l'app » > Notes. L'API refuse la mise à jour
+tant que les coordonnées de contact ne sont pas saisies.
+
+### Vidéo à joindre
+
+Apple demande un enregistrement d'écran fait sur un iPhone réel, avec la dernière version d'iOS, qui
+commence au lancement de l'app. À joindre dans la même section (pièce jointe), avant de soumettre.
+La première phrase des notes annonce cette vidéo : la retirer si la vidéo n'est pas jointe.
+
+Déroulé, environ une minute et demie, avec le build envoyé à Apple (TestFlight) fraîchement installé :
+
+1. Écran d'accueil de l'iPhone, toucher l'icône : lancement.
+2. Les quatre pages de présentation, puis « Plus tard » ou l'autorisation de position.
+3. Accueil > « Choisir un lieu » > saisir « Odéon » > lancer la recherche.
+4. Liste des résultats, changement d'heure, passage à la carte.
+5. Ouvrir une terrasse : frise heure par heure, carte 3D, Look Around, itinéraire.
+6. Toucher le cœur, revenir à l'accueil : le favori apparaît avec son état.
+7. « Autour de moi » (à Paris, la liste se remplit).
+8. « À propos » : sources des données, formulaire de contact.
+9. Retour à l'écran d'accueil de l'iPhone, ajout du widget « Ma terrasse ».
 
 ## Reste à faire avant de soumettre
 

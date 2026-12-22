@@ -1,0 +1,34 @@
+A screen recording made on a physical iPhone (launch, onboarding, search, terrace page, map, favourite, widget) is attached to this App Review Information section.
+
+1. PURPOSE AND AUDIENCE
+Au soleil tells you which café and restaurant terraces in Paris are in the sun, hour by hour. It solves a simple everyday problem: in a dense city, buildings shade most terraces for part of the day, and nothing tells you which one is sunny right now or at 6 pm. Audience: people living in Paris and visitors (general public, adults). The app is free, with no ads, no analytics and no tracking.
+
+2. HOW TO ACCESS THE MAIN FEATURES
+No account, no login, no sample file: every feature is available at first launch. An Internet connection is required.
+The app only covers Paris, so from anywhere else please test with a place rather than with the device location:
+- Skip or read the 4-page introduction; location permission is optional ("Plus tard" / "Later").
+- Home > "Choisir un lieu" / "Choose a place" > type or pick a metro station such as "Odéon" or "Bastille", then run the search.
+- The list and the map show nearby terraces with their status (sun, partly cloudy, overcast, shade, night). The date and time can be changed.
+- Tap a terrace: hour-by-hour sunshine for the day, best time slot, 3D map, Look Around, directions.
+- Tap the heart to add a favourite; it then appears on the Home tab with its live status.
+- Add the "Ma terrasse" / "My terrace" widget to the Home Screen or Lock Screen to follow a favourite.
+- "Autour de moi" / "Around me" reads the device location once, when tapped. Outside Paris it returns no terrace: this is expected.
+In winter most terraces are in the shade or under an overcast sky: this is the real result for the season, not an error.
+
+3. EXTERNAL SERVICES
+- Our own server, https://ausoleil.app (same service as the public website): terrace search, building-shadow computation, timelines.
+- Open-Meteo: weather forecast (cloud cover, solar radiation), fetched by our server.
+- IGN Géoplateforme (French national mapping agency): address search, called through our server.
+- Apple MapKit and Look Around: maps and street imagery.
+No authentication service, no payment processor, no advertising or analytics SDK, no AI service. The app uses Apple frameworks only, no third-party library.
+
+4. REGIONAL DIFFERENCES
+The app behaves identically in every region. Its content covers the city of Paris only. The interface is available in French, English, Spanish, German, Japanese and Chinese (Simplified).
+
+5. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not a regulated industry. The data is public open data, reused under its open licences: terrace permits published by the City of Paris (Paris Open Data), building heights and footprints from IGN (BD TOPO), weather from Open-Meteo. Sources are credited in the app ("À propos" / "About").
+
+6. ACCOUNTS, USER CONTENT, PURCHASES
+- No account creation, so no login and no account deletion flow.
+- No user-generated content is published or shared between users. The only free-text field is the contact form, which sends a private message to the developer.
+- No In-App Purchase, no subscription, no paid content.
