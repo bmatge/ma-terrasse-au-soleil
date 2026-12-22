@@ -1,7 +1,15 @@
 # Production — usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# Les sorties des conteneurs (erreurs) sont plafonnées en taille.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   backend:
     restart: always
+    logging: *logging
     environment:
       LOG_LEVEL: warning
       GOOGLE_STREETVIEW_KEY: ${GOOGLE_STREETVIEW_KEY}
@@ -20,6 +28,9 @@ services:
 
   frontend:
     restart: always
+    logging: *logging
+    volumes:
+      - accesslogs:/var/log/ausoleil
     networks:
       - default
       - ecosystem-network
@@ -53,6 +64,7 @@ services:
       target: production
     restart: always
     entrypoint: ["sh", "/app/scripts/cron_scheduler.sh"]
+    logging: *logging
     environment:
       DATABASE_URL_SYNC: postgresql://terrasse:${DB_PASSWORD:-devpassword}@db:5432/terrasse_soleil
       CRON_HOUR: "3"
@@ -64,6 +76,7 @@ services:
     volumes:
       - ./data:/app/data
       - ./scripts:/app/scripts
+      - accesslogs:/var/log/ausoleil
     networks:
       - default
       - ecosystem-network
@@ -156,3 +169,4 @@ networks:
 
 volumes:
   umami-db-data:
+  accesslogs:
