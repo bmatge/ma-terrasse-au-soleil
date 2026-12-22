@@ -83,11 +83,10 @@ détaillés dans la politique publiée (<https://apps.matge.com/ausoleil/confide
   recherche ; non enregistrée en base, non rattachée à un identifiant.
 - Pas de formulaire de contact dans l'app (retiré le 22 décembre 2026) : l'onglet Infos renvoie vers la
   page d'assistance du site. L'app ne demande donc ni nom ni adresse e-mail.
-- Journal d'accès du serveur : constaté le 22 décembre 2026, il gardait l'adresse IP complète et
-  l'adresse demandée avec les coordonnées, sans limite de durée. Corrigé dans le dépôt : IP tronquée,
-  plus aucun paramètre de requête (ni coordonnées ni texte recherché), un fichier par jour supprimé
-  après six mois. **À déployer en prod avant de répondre au questionnaire** ; la politique publiée
-  sera alignée au même moment.
+- Journal d'accès du serveur : en production depuis le 22 décembre 2026, il ne garde que l'adresse IP
+  tronquée, la date, le chemin demandé sans paramètre (ni coordonnées ni texte recherché) et le type
+  de navigateur ou d'app ; un fichier par jour, supprimé après six mois. La politique publiée le dit.
+  La position n'étant plus conservée, « aucune donnée collectée » est défendable.
 
 `PrivacyInfo.xcprivacy` (app et widget) déclare l'usage de `UserDefaults` (motifs `CA92.1` et `1C8F.1`).
 
