@@ -43,3 +43,12 @@ def classify_typologie(typ: str | None) -> str:
     )):
         return "EXCLU"
     return "AUTRE"
+
+
+def terrasse_key(siret: str | None, adresse: str | None, typologie: str | None) -> tuple[str, str, str]:
+    """Identity of a Paris Open Data terrasse, the same for the GeoJSON and the database.
+
+    Missing values become "": the source sends null for terrasses without SIRET, and a
+    null on one side only makes a known terrasse look new.
+    """
+    return (siret or "", adresse or "", typologie or "")

@@ -13,7 +13,7 @@ import time
 
 from sqlalchemy import create_engine, text
 
-from data.classify import classify_typologie, EXCLUDED_CATEGORIES
+from data.classify import EXCLUDED_CATEGORIES, classify_typologie, terrasse_key
 
 DATABASE_URL = os.environ.get(
     "DATABASE_URL_SYNC",
@@ -40,7 +40,7 @@ def import_terrasses(geojson_path: str) -> None:
     unique_features = []
     for f in features:
         props = f["properties"]
-        key = (props.get("siret", ""), props.get("adresse", ""), props.get("typologie", ""))
+        key = terrasse_key(props.get("siret"), props.get("adresse"), props.get("typologie"))
         if key not in seen:
             seen.add(key)
             unique_features.append(f)
