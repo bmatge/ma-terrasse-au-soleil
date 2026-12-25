@@ -34,7 +34,7 @@ PARIS_TZ = ZoneInfo("Europe/Paris")
 
 DATABASE_URL = os.environ.get(
     "DATABASE_URL_SYNC",
-    "postgresql://terrasse:devpassword@localhost:5432/terrasse_soleil",
+    "postgresql+psycopg2://terrasse:devpassword@localhost:5432/terrasse_soleil",
 )
 
 # Hour slots to compute (7h to 21h inclusive)

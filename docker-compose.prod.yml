@@ -66,7 +66,7 @@ services:
     entrypoint: ["sh", "/app/scripts/cron_scheduler.sh"]
     logging: *logging
     environment:
-      DATABASE_URL_SYNC: postgresql://terrasse:${DB_PASSWORD:-devpassword}@db:5432/terrasse_soleil
+      DATABASE_URL_SYNC: postgresql+psycopg2://terrasse:${DB_PASSWORD:-devpassword}@db:5432/terrasse_soleil
       CRON_HOUR: "3"
       TZ: Europe/Paris
       SMTP_HOST: mailserver

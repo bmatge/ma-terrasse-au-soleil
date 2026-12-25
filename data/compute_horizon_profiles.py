@@ -20,7 +20,7 @@ from app.services.shadow import compute_horizon_profile_sync, BUILDING_SEARCH_RA
 
 DATABASE_URL = os.environ.get(
     "DATABASE_URL_SYNC",
-    "postgresql://terrasse:devpassword@localhost:5432/terrasse_soleil",
+    "postgresql+psycopg2://terrasse:devpassword@localhost:5432/terrasse_soleil",
 )
 
 

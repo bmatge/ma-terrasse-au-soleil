@@ -9,7 +9,7 @@ from sqlalchemy import create_engine, text
 
 DATABASE_URL = os.environ.get(
     "DATABASE_URL_SYNC",
-    "postgresql://terrasse:devpassword@localhost:5432/terrasse_soleil",
+    "postgresql+psycopg2://terrasse:devpassword@localhost:5432/terrasse_soleil",
 )
 
 
