@@ -17,7 +17,7 @@ from data.classify import classify_typologie, EXCLUDED_CATEGORIES
 
 DATABASE_URL = os.environ.get(
     "DATABASE_URL_SYNC",
-    "postgresql://terrasse:devpassword@localhost:5432/terrasse_soleil",
+    "postgresql+psycopg2://terrasse:devpassword@localhost:5432/terrasse_soleil",
 )
 
 RAW_DIR = os.path.join(os.path.dirname(__file__), "raw")

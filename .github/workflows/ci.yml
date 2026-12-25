@@ -34,7 +34,7 @@ jobs:
           --health-retries 5
     env:
       DATABASE_URL: postgresql+asyncpg://terrasse:testpassword@localhost:5432/terrasse_soleil
-      DATABASE_URL_SYNC: postgresql://terrasse:testpassword@localhost:5432/terrasse_soleil
+      DATABASE_URL_SYNC: postgresql+psycopg2://terrasse:testpassword@localhost:5432/terrasse_soleil
       REDIS_URL: redis://localhost:6379/0
     defaults:
       run:
