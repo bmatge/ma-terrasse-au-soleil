@@ -29,7 +29,7 @@ from pathlib import Path
 from sqlalchemy import create_engine, text
 
 from app.config import settings
-from data.classify import classify_typologie, EXCLUDED_CATEGORIES
+from data.classify import EXCLUDED_CATEGORIES, classify_typologie, terrasse_key
 from app.services.osm import download_osm_pois
 from data.enrich_osm_sirene import enrich_from_osm, enrich_from_sirene, import_osm_bars
 
@@ -83,7 +83,7 @@ def step_sync_terrasses(engine) -> dict:
     unique = []
     for f in features:
         props = f["properties"]
-        key = (props.get("siret", ""), props.get("adresse", ""), props.get("typologie", ""))
+        key = terrasse_key(props.get("siret"), props.get("adresse"), props.get("typologie"))
         if key not in seen:
             seen.add(key)
             unique.append(f)
@@ -103,7 +103,7 @@ def step_sync_terrasses(engine) -> dict:
             SELECT id, siret, adresse, typologie FROM terrasses WHERE source = 'paris_opendata'
         """)).fetchall()
 
-    existing_keys = {(row.siret or "", row.adresse or "", row.typologie or ""): row.id for row in existing}
+    existing_keys = {terrasse_key(row.siret, row.adresse, row.typologie): row.id for row in existing}
     new_keys = set()
 
     inserted = 0
@@ -125,7 +125,7 @@ def step_sync_terrasses(engine) -> dict:
             lon, lat = geom["coordinates"][0], geom["coordinates"][1]
             typologie_raw = props.get("typologie")
             categorie = classify_typologie(typologie_raw)
-            key = (props.get("siret", ""), props.get("adresse", ""), typologie_raw or "")
+            key = terrasse_key(props.get("siret"), props.get("adresse"), typologie_raw)
             new_keys.add(key)
 
             if key in existing_keys:
